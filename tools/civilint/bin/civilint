@@ -63,7 +63,7 @@ function split_files() {
     if [[ "$file" =~ ^- ]] || [ ! -e "$file" ]; then
       printf '%s\n' "$file" >> "$skipfiles"
 
-    elif [[ "$file" =~ (/?examples/|/?tools/) ]]; then
+    elif [[ "$file" =~ (^|/)(examples|tools)/ ]]; then
       printf '%s\n' "$file" >> "$skipfiles"
 
     elif [[ "$file" =~ Trait\.php$ ]]; then
