@@ -47,17 +47,18 @@ function git_default_files() {
   git diff --name-only --cached
 }
 
-## Split files into categories (PHP-files, JS-files, CSS-files, skip-files).
-## usage: cat file-list.txt | split_files phpfiles.txt jsfiles.txt cssfiles.txt skipfiles.txt
+## Split files into categories (PHP-files, JS-files, CSS-files, JSON-files, skip-files).
+## usage: cat file-list.txt | split_files phpfiles.txt jsfiles.txt cssfiles.txt jsonfiles.txt skipfiles.txt
 function split_files() {
   local phpfiles="$1"
   local jsfiles="$2"
   local cssfiles="$3"
-  local skipfiles="$4"
+  local jsonfiles="$4"
+  local skipfiles="$5"
 
   local check_traits=$(php -r 'echo version_compare(PHP_VERSION, "5.4.0", ">=") ? "1" : "0";')
 
-  touch "$phpfiles" "$jsfiles" "$cssfiles" "$skipfiles"
+  touch "$phpfiles" "$jsfiles" "$cssfiles" "$jsonfiles" "$skipfiles"
 
   while read -r file; do
     if [[ "$file" =~ ^- ]] || [ ! -e "$file" ]; then
@@ -86,6 +87,9 @@ function split_files() {
     elif [[ "$file" =~ \.css$ ]]; then
       printf '%s\n' "$file" >> "$cssfiles"
 
+    elif [[ "$file" =~ \.json$ ]]; then
+      printf '%s\n' "$file" >> "$jsonfiles"
+
     elif [[ "$file" =~ \.tpl$ ]]; then
       printf '%s\n' "$file" >> "$skipfiles"
 
@@ -113,6 +117,34 @@ function php_check_files() {
       ((INVALID++))
     fi | grep -v 'No syntax errors detected in'
   done
+}
+
+## Check all JSON files in a set
+## cat filelist.txt | json_check_files
+function json_check_files() {
+  php -r '
+    $exit = 0;
+    while (($line = fgets(STDIN)) !== false) {
+      $file = rtrim($line, "\r\n");
+      if ($file === "") {
+        continue;
+      }
+      $content = @file_get_contents($file);
+      if ($content === false) {
+        fwrite(STDOUT, "ERROR: Unable to read $file\n");
+        $exit = 1;
+        continue;
+      }
+      try {
+        json_decode($content, false, 512, JSON_THROW_ON_ERROR);
+      }
+      catch (JsonException $e) {
+        fwrite(STDOUT, "ERROR: $file: " . $e->getMessage() . "\n");
+        $exit = 1;
+      }
+    }
+    exit($exit);
+  '
 }
 
 ## usage: mydir=$(mktempdir)
@@ -196,20 +228,21 @@ if [ "${#FILES[@]}" -eq 0 ]; then
     show_help >&2
     exit 2
   fi
-  git_default_files | split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/skip.txt"
+  git_default_files | split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/json.txt" "$TMP/skip.txt"
 elif [ "${#FILES[@]}" -eq 1 -a "${FILES[0]}" == "-" ]; then
-  split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/skip.txt"
+  split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/json.txt" "$TMP/skip.txt"
 else
   for f in "${FILES[@]}" ; do
     printf '%s\n' "$f"
-  done | split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/skip.txt"
+  done | split_files "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/json.txt" "$TMP/skip.txt"
 fi
 
-if cat "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/skip.txt" | grep -q  . ;then
+if cat "$TMP/php.txt" "$TMP/js.txt" "$TMP/css.txt" "$TMP/json.txt" "$TMP/skip.txt" | grep -q  . ;then
   echo "===========================[ Identify Files ]==========================="
   show_files "PHP Files:" "$TMP/php.txt"
   show_files "Javascript Files:" "$TMP/js.txt"
   show_files "CSS Files:" "$TMP/css.txt"
+  show_files "JSON Files:" "$TMP/json.txt"
   show_files "Skip Files:" "$TMP/skip.txt"
 fi
 
@@ -277,6 +310,14 @@ if grep -q . "$TMP/js.txt" ; then
   fi
 fi
 
+## Run jsonlint
+JSON_EXIT=0
+if grep -q . "$TMP/json.txt" ; then
+  echo "==============================[ json ]=================================="
+  json_check_files < "$TMP/json.txt"
+  JSON_EXIT=$?
+fi
+
 ## Finish up
 if [ "$PHPCS_EXIT" -gt 0 -o "$PHPL_EXIT" -gt 0 ]; then
   echo >&2 "Found PHP errors"
@@ -287,6 +328,9 @@ fi
 if [ "$JSHINT_EXIT" -gt 0 ]; then
   echo >&2 "Found JS errors"
 fi
-if [ "$PHPCS_EXIT" -gt 0 -o "$PHPL_EXIT" -gt 0 -o "$STYLELINT_EXIT" -gt 0 -o "$JSHINT_EXIT" -gt 0 ]; then
+if [ "$JSON_EXIT" -gt 0 ]; then
+  echo >&2 "Found JSON errors"
+fi
+if [ "$PHPCS_EXIT" -gt 0 -o "$PHPL_EXIT" -gt 0 -o "$STYLELINT_EXIT" -gt 0 -o "$JSHINT_EXIT" -gt 0 -o "$JSON_EXIT" -gt 0 ]; then
   exit 1
 fi
