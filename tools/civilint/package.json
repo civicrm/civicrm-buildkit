@@ -6,7 +6,7 @@
   "devDependencies": {
     "jshint": "^2.10.2",
     "stylelint": "^17.16.0",
-    "stylelint-checkstyle-reporter": "^1.1.1",
+    "stylelint-checkstyle-reporter": "^2.0.0",
     "stylelint-config-standard": "^40.0.0"
   }
 }
