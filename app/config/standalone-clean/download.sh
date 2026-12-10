@@ -14,8 +14,11 @@ pushd "$WEB_ROOT/web"
 
   if [[ $CIVI_VERSION = *esr* ]]; then
     # For civicrm-packages we need a downgraded non-ESR-version as ESR does not maintain civicrm-packages.
-    # example: 6.16.8+esr -> 6.16.0. 
-    DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX=$(echo "$CIVI_VERSION" | sed 's/[0-9]+esr/0/') 
+    # examples: 6.16.11+esr -> 6.16.0
+    # examples: 6.16.8+esr  -> 6.16.0
+    DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX=$CIVI_VERSION
+    DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX=$(echo "$DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX" | sed 's/[0-9][0-9]+esr/0/')
+    DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX=$(echo "$DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX" | sed 's/[0-9]+esr/0/')
     git_cache_clone esr/core                                         -b "$CIVI_VERSION" core
     git_cache_clone civicrm/civicrm-packages                         -b "$DOWNGRADED_CIVI_VERSION_WITHOUT_SUFFIX" core/packages
   else
