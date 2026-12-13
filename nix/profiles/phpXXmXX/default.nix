@@ -4,7 +4,7 @@
  * These is an *almost complete* profile. It's just missing PHP and MySQL.
  * Call this function and supply specific versions of php/mysql.
  *
- * Example usage: `php74m80 = phpXXmXX { php=dists.bkit.php74; dbms=dists.bkit.mysql80 }`
+ * Example usage: `php84m80 = phpXXmXX { php=dists.bkit.php84; dbms=dists.bkit.mysql80 }`
  */
 let
     dists = import ../../pins;
