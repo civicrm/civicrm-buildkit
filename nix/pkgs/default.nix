@@ -45,7 +45,6 @@ in pharDirectives // rec {
 
    bknixPhpstormAdvisor = import ./bknixPhpstormAdvisor/default.nix;
    bknixProfile = import ./bknixProfile/default.nix;
-   php74 = import ./php74/default.nix;
    php80 = import ./php80/default.nix;
    php81 = import ./php81/default.nix;
    php82 = import ./php82/default.nix;

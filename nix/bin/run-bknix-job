@@ -11,7 +11,7 @@ function run_bknix_help() {
   echo
   echo "example: run-bknix-job --isolate"
   echo "example: run-bknix-job --active min shell"
-  echo "example: run-bknix-job --autostart php74m80 CiviRM-Core-Matrix"
+  echo "example: run-bknix-job --autostart php85m80 CiviRM-Core-Matrix"
   echo
   echo "The <RUN_MODE> determines how to access PHP/MySQL/etc. It is one of:"
   echo "  --active: Use an active, pre-installed copy of the nix profile"
