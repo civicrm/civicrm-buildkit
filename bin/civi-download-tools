@@ -292,7 +292,7 @@ set -e
 pushd $PRJDIR >> /dev/null
 
   ## Check that data folders/files are writeable. Since this is expensive, only do it on new systems.
-  if [ -z "$IS_QUIET" -o ! -d vendor -o ! -d node_modules ]; then
+  if [ -z "$IS_QUIET" -o ! -d vendor ]; then
     [[ -n "$COMPOSER_CACHE_DIR" ]] && check_datafile_ownership "$COMPOSER_CACHE_DIR"
     [[ -z "$COMPOSER_CACHE_DIR" ]] && check_datafile_ownership "$HOME/.composer"
     check_datafile_ownership "$HOME/.cache"
@@ -359,28 +359,12 @@ pushd $PRJDIR >> /dev/null
     echo "$COMPOSER_MD5" > "$TMPDIR/composer-data.md5"
   fi
 
-  ## Download dependencies (via npm)
-  if which npm > /dev/null ; then
-    PACKAGE_MD5=$(cat package.json | php -r 'echo md5(file_get_contents("php://stdin"));')
-    touch "$TMPDIR/package-data.md5"
-    if [ -z "$IS_FORCE" -a "$(cat $TMPDIR/package-data.md5)" == "$PACKAGE_MD5" -a -d "$PRJDIR/node_modules" ]; then
-      echo_comment "[[npm dependencies already installed. Skipping.]]"
-    else
-      npm install
-      cat package.json | php -r 'echo md5(file_get_contents("php://stdin"));' > "$TMPDIR/package-data.md5"
-    fi
-    for f in node_modules/karma/bin/karma node_modules/jshint/bin/jshint node_modules/.bin/stylelint node_modules/karma-phantomjs-launcher/node_modules/phantomjs/bin/phantomjs ; do
-      pushd "$PRJDIR/bin" >> /dev/null
-        toolname=$(basename $f)
-        if [ -f "../$f" -a ! -L "$toolname" ]; then
-          ln -s ../$f $toolname
-        fi
-      popd >> /dev/null
-    done
-  fi
+  ## Cleanup old npm packages
+  [[ -d "$PRJDIR/node_modules" ]] && rm -rf "$PRJDIR/node_modules"
+  [[ -f "$TMPDIR/package-data.md5" ]] && rm -f "$TMPDIR/package-data.md5"
 
   ## Cleanup old npm stubs
-  for f in bin/bower bin/grunt bin/protractor bin/webdriver-manager ; do
+  for f in bin/bower bin/grunt bin/phantomjs bin/protractor bin/webdriver-manager ; do
     if [ -L "$f" ]; then
       rm -f "$f"
     fi
