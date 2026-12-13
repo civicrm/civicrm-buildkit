@@ -14,7 +14,7 @@
   },
   "config": {
     "platform": {
-      "php": "7.4"
+      "php": "8.0"
     },
     "bin-dir": "bin",
     "allow-plugins": {
@@ -23,7 +23,7 @@
     }
   },
   "require": {
-    "php": ">=7.4",
+    "php": ">=8.0",
     "totten/php-symbol-diff": "dev-master#54f869ca68a3cd75f3386f8490870369733d2c23",
     "civicrm/upgrade-test": "~26.07.1",
     "civicrm/composer-downloads-plugin": "^4.0",

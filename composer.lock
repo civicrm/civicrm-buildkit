@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "6f2b924de7d7bf513fc4089485c1484c",
+    "content-hash": "9c402916997e88e2d532a7c6092e7d7a",
     "packages": [
         {
             "name": "civicrm/composer-compile-plugin",
@@ -357,11 +357,11 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=7.4"
+        "php": ">=8.0"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "7.4"
+        "php": "8.0"
     },
     "plugin-api-version": "2.9.0"
 }
