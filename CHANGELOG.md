@@ -5,6 +5,10 @@ are generally "drop-in" updates that don't require any special action.
 However, if a change requires special action, it should be documented in
 this changelog.
 
+### v26.12.0
+
+Drop PHP 7.4
+
 ### v26.03.0 => v26.11.0
 
 `civilint` and related artifacts (_`phpcs`, `phpcs-civi`, etc_) moved into `tools/civilint/`.
