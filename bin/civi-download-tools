@@ -364,7 +364,7 @@ pushd $PRJDIR >> /dev/null
   [[ -f "$TMPDIR/package-data.md5" ]] && rm -f "$TMPDIR/package-data.md5"
 
   ## Cleanup old npm stubs
-  for f in bin/bower bin/grunt bin/phantomjs bin/protractor bin/webdriver-manager ; do
+  for f in bin/bower bin/grunt bin/jshint bin/phantomjs bin/protractor bin/stylelint bin/webdriver-manager ; do
     if [ -L "$f" ]; then
       rm -f "$f"
     fi
