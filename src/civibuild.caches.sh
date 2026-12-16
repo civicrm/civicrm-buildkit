@@ -22,6 +22,13 @@ function git_cache_map() {
     "civicrm/standalone_demo")                 echo "https://lab.civicrm.org/extensions/standalone_demo.git" ; ;;
     "civicrm/search_kit_report_starter_pack")  echo "https://lab.civicrm.org/extensions/search_kit_report_starter_pack.git" ; ;;
     "civicrm/dresscode")                       echo "https://lab.civicrm.org/extensions/dresscode.git" ; ;;
+    "esr/backdrop")                            echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/core")                                echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/drupal")                              echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/drupal-8")                            echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/joomla")                              echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/packages")                            echo "git@lab.civicrm.org:$1.git" ; ;;
+    "esr/wordpress")                           echo "git@lab.civicrm.org:$1.git" ; ;;
     *)                                         cvutil_fatal "Unrecognized cache id: $1 (See also: civibuild.caches.sh)" ; ;;
   esac
 }

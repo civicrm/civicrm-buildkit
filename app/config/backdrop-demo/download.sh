@@ -21,9 +21,9 @@ echo "[[Download CiviCRM]]"
 [ ! -d "$WEB_ROOT/web/modules" ] && mkdir -p "$WEB_ROOT/web/modules"
 pushd "$WEB_ROOT/web/modules" >> /dev/null
 
-  git_cache_clone civicrm/civicrm-core          -b "$CIVI_VERSION"     civicrm
-  git_cache_clone civicrm/civicrm-backdrop      -b "1.x-$CIVI_VERSION" civicrm/backdrop
-  git_cache_clone civicrm/civicrm-packages      -b "$CIVI_VERSION"     civicrm/packages
+  git_civicrm_clone core      "$CIVI_VERSION"     civicrm
+  git_civicrm_clone backdrop  "1.x-$CIVI_VERSION" civicrm/backdrop
+  git_civicrm_clone packages  "$CIVI_VERSION"     civicrm/packages
   git_cache_clone civicrm/org.civicoop.civirules              -b "$RULES_VERSION"     civicrm/tools/extensions/org.civicoop.civirules
   git_cache_clone civicrm/org.civicrm.module.cividiscount     -b "$DISC_VERSION"      civicrm/tools/extensions/cividiscount
   git_cache_clone civicrm/org.civicrm.contactlayout           -b "master"             civicrm/tools/extensions/org.civicrm.contactlayout

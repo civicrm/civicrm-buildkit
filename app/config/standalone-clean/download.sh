@@ -12,8 +12,8 @@ mkdir -p "$WEB_ROOT/web"
 pushd "$WEB_ROOT/web"
   amp datadir "./private" "./public" "./ext"
 
-  git_cache_clone civicrm/civicrm-core                             -b "$CIVI_VERSION" core
-  git_cache_clone civicrm/civicrm-packages                         -b "$CIVI_VERSION" core/packages
+  git_civicrm_clone core      "$CIVI_VERSION" core
+  git_civicrm_clone packages  "$CIVI_VERSION" core/packages
 
   civicrm_l10n_setup private
 popd
