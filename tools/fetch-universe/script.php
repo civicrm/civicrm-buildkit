@@ -33,7 +33,16 @@ function errdump(...$args) {
 }
 
 function app_usage() {
-  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--ssh] [--feeds=lab,extdir,static] [--install]\n");
+  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--ssh] [--feeds=lab,extdir,static] [--install] [--filter-path=<regex>] [--filter-url=<regex>]\n");
+  errprintf("\n");
+  errprintf("Examples:\n");
+  errprintf("  fetch-universe \"\$PWD\"\n");
+  errprintf("  fetch-universe \"\$PWD\" --ssh\n");
+  errprintf("  fetch-universe \"\$PWD\" --feeds=extdir\n");
+  errprintf("  fetch-universe \"\$PWD\" --filter-path ';wp-plugin/wpcv;' --dry-run\n");
+  errprintf("  fetch-universe \"\$PWD\" --filter-url ';github.com/bob/;'\n");
+
+  errprintf("\n");
 }
 
 function parse_args(array $args, array $all_feeds): array {
@@ -44,6 +53,8 @@ function parse_args(array $args, array $all_feeds): array {
     'basedir' => NULL,
     'feeds' => array_keys($all_feeds),
     'deps' => FALSE,
+    'filterPath' => NULL,
+    'filterUrl' => NULL,
   ];
   while (!empty($args)) {
     $arg = array_shift($args);
@@ -64,6 +75,32 @@ function parse_args(array $args, array $all_feeds): array {
 
         case 'feeds':
           $options['feeds'] = explode(',', $keyValue[1]);
+          break;
+
+        case 'filter-path':
+          $options['filterPath'] = $keyValue[1] ?? array_shift($args);
+          if ($options['filterPath'] === NULL || $options['filterPath'] === '') {
+            errprintf("Missing value for --filter-path\n");
+            app_usage();
+            exit(1);
+          }
+          if (@preg_match($options['filterPath'], '') === FALSE) {
+            errprintf("Invalid regex for --filter-path: %s\n", $options['filterPath']);
+            exit(1);
+          }
+          break;
+
+        case 'filter-url':
+          $options['filterUrl'] = $keyValue[1] ?? array_shift($args);
+          if ($options['filterUrl'] === NULL || $options['filterUrl'] === '') {
+            errprintf("Missing value for --filter-url\n");
+            app_usage();
+            exit(1);
+          }
+          if (@preg_match($options['filterUrl'], '') === FALSE) {
+            errprintf("Invalid regex for --filter-url: %s\n", $options['filterUrl']);
+            exit(1);
+          }
           break;
 
         default:
@@ -333,6 +370,15 @@ $msgs = [];
 foreach ($repos as $key => $ext) {
   $dir = "$basedir/" . $ext['type'] . "/$key";
   $oldDir = "$basedir/$key";
+  $relativeDir = $ext['type'] . "/$key";
+  $url = $ext['git_url'] ?? $ext['svn_url'] ?? '';
+
+  if ($options['filterPath'] !== NULL && !preg_match($options['filterPath'], $relativeDir)) {
+    continue;
+  }
+  if ($options['filterUrl'] !== NULL && !preg_match($options['filterUrl'], $url)) {
+    continue;
+  }
 
   $containerDir = dirname($dir);
   if (!is_dir($containerDir)) {
