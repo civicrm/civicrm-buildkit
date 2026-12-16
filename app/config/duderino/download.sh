@@ -6,4 +6,4 @@
 
 echo "[[Download Duderino]]"
 
-git clone https://lab.civicrm.org/totten/duderino "$WEB_ROOT"
+git clone https://lab.civicrm.org/infra/duderino "$WEB_ROOT"
