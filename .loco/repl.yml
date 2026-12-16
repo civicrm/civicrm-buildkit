@@ -51,8 +51,7 @@ environment:
  - BKITBLD=$HTTPD_VDROOT
  - MYSQL_HOME=$LOCO_VAR/mysql/conf
  #- MYSQL_HOME=$LOCO_VAR/mysql-1/conf
- - NODE_PATH=$BKIT/node_modules:$NODE_PATH
- - PATH=$BKIT/bin:$BKIT/node_modules/.bin:$LOCO_PRJ/.loco/bin:$PATH
+ - PATH=$BKIT/bin:$LOCO_PRJ/.loco/bin:$PATH
 
 volume:
   ramdisk: $RAMDISK_SIZE

@@ -11,7 +11,7 @@ Drop PHP 7.4
 
 `karma` and related artifacts (_`jasmine`, `karma-junit-reporter`, etc_) moved into `tools/karma/`.
 
-No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. To fully remove references, you may need to close+reopen your shells.
+No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
 
 ### v26.03.0 => v26.11.0
 
