@@ -33,13 +33,14 @@ function errdump(...$args) {
 }
 
 function app_usage() {
-  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--feeds=lab,extdir,static] [--install]\n");
+  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--ssh] [--feeds=lab,extdir,static] [--install]\n");
 }
 
 function parse_args(array $args, array $all_feeds): array {
   array_shift($args);
   $options = [
     'dryRun' => FALSE,
+    'ssh' => FALSE,
     'basedir' => NULL,
     'feeds' => array_keys($all_feeds),
     'deps' => FALSE,
@@ -51,6 +52,10 @@ function parse_args(array $args, array $all_feeds): array {
       switch ($keyValue[0]) {
         case 'dry-run':
           $options['dryRun'] = TRUE;
+          break;
+
+        case 'ssh':
+          $options['ssh'] = TRUE;
           break;
 
         case 'install':
@@ -204,13 +209,20 @@ function feed_normalize($feed, $defaults = []) {
 
     $repo['key'] = $key;
 
+    // Convert SSH to HTTP
     if (isset($repo['git_url']) && preg_match('/^git@(lab\.civicrm\.org|github\.com):(.*)/', $repo['git_url'], $m)) {
       $userRepo = preg_replace('/\.git$/', '', $m[2]);
       $repo['git_url'] = sprintf('https://%s/%s.git', $m[1], $userRepo);
     }
+    // Drop .git suffix
     elseif (isset($repo['git_url']) && preg_match(';^https?://(lab\.civicrm\.org|github\.com)/(.*);', $repo['git_url'], $m)) {
       $userRepo = preg_replace('/\.git$/', '', $m[2]);
       $repo['git_url'] = sprintf('https://%s/%s.git', $m[1], $userRepo);
+    }
+
+    // Convert HTTP to SSH
+    if (!empty($GLOBALS['fetchUniverseOptions']['ssh']) && isset($repo['git_url']) && preg_match(';^https?://(lab\.civicrm\.org|github\.com)/(.*);', $repo['git_url'], $m)) {
+      $repo['git_url'] = sprintf('git@%s:%s.git', $m[1], rtrim($userRepo, '/'));
     }
 
     $new[$key] = array_merge($defaults, $repo);
@@ -295,6 +307,7 @@ $all_feeds = [
   'lab' => 'feed_labdir',
 ];
 $options = parse_args($argv, $all_feeds);
+$GLOBALS['fetchUniverseOptions'] = $options;
 $basedir = $options['basedir'];
 
 ########################################################################################
