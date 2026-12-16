@@ -278,6 +278,8 @@ $c['gitlabUpload()'] = function (string $gitlabUrl, string $project, string $ver
       'form_params' => [
         'name' => basename($asset),
         'url' => joinUrl($gitlabUrl, $upload['full_path']),
+        'link_type' => 'package',
+        'direct_asset_path' => '/' . basename($asset),
       ],
     ]));
     $io->writeln("<info>Updated release</info> " . $verbose($release));
