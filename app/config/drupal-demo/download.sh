@@ -17,9 +17,9 @@ pushd "$WEB_ROOT/web"
   drupal7_po_download "${CIVICRM_LOCALES:-de_DE}" drupal-7.x webform-7.x-4.x webform_civicrm-7.x-4.x views-7.x-3.x login_destination-7.x-1.x userprotect-7.x-1.x
 
   pushd sites/all/modules
-    git_cache_clone "civicrm/civicrm-core"                                -b "$CIVI_VERSION"      civicrm
-    git_cache_clone "civicrm/civicrm-drupal"                              -b "7.x-$CIVI_VERSION"  civicrm/drupal
-    git_cache_clone "civicrm/civicrm-packages"                            -b "$CIVI_VERSION"      civicrm/packages
+    git_civicrm_clone "core"                                                 "$CIVI_VERSION"      civicrm
+    git_civicrm_clone "drupal"                                               "7.x-$CIVI_VERSION"  civicrm/drupal
+    git_civicrm_clone "packages"                                             "$CIVI_VERSION"      civicrm/packages
     api4_download_conditional civicrm                                                                civicrm/ext/api4
     git_cache_clone "civicrm/org.civicoop.civirules"                      -b "$RULES_VERSION"     civicrm/tools/extensions/org.civicoop.civirules
     git_cache_clone "civicrm/org.civicrm.module.cividiscount"             -b "$DISC_VERSION"      civicrm/tools/extensions/cividiscount

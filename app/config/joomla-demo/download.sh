@@ -12,9 +12,9 @@ amp datadir "$WEB_ROOT" "$WEB_ROOT/web"
 joomla4_download "$WEB_ROOT/web"
 
 pushd "$WEB_ROOT" >> /dev/null
-  git_cache_clone civicrm/civicrm-joomla            -b "$CIVI_VERSION" src/civicrm
-  git_cache_clone civicrm/civicrm-core              -b "$CIVI_VERSION" src/civicrm/admin/civicrm
-  git_cache_clone civicrm/civicrm-packages          -b "$CIVI_VERSION" src/civicrm/admin/civicrm/packages
+  git_civicrm_clone joomla            "$CIVI_VERSION" src/civicrm
+  git_civicrm_clone core              "$CIVI_VERSION" src/civicrm/admin/civicrm
+  git_civicrm_clone packages          "$CIVI_VERSION" src/civicrm/admin/civicrm/packages
 
   git_set_hooks civicrm-joomla      src/civicrm                      "../admin/civicrm/tools/scripts/git"
   git_set_hooks civicrm-core        src/civicrm/admin/civicrm                      "../tools/scripts/git"

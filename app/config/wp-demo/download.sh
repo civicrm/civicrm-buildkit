@@ -22,9 +22,9 @@ echo "[[Download CiviCRM]]"
 [ ! -d "$WEB_ROOT/web/wp-content/plugins" ] && mkdir -p "$WEB_ROOT/web/wp-content/plugins"
 pushd "$WEB_ROOT/web/wp-content/plugins" >> /dev/null
 
-  git_cache_clone civicrm/civicrm-wordpress                        -b "$CIVI_VERSION" civicrm
-  git_cache_clone civicrm/civicrm-core                             -b "$CIVI_VERSION" civicrm/civicrm
-  git_cache_clone civicrm/civicrm-packages                         -b "$CIVI_VERSION" civicrm/civicrm/packages
+  git_civicrm_clone wordpress                         "$CIVI_VERSION" civicrm
+  git_civicrm_clone core                              "$CIVI_VERSION" civicrm/civicrm
+  git_civicrm_clone packages                          "$CIVI_VERSION" civicrm/civicrm/packages
   api4_download_conditional civicrm/civicrm                                              civicrm/civicrm/ext/api4
   git_cache_clone civicrm/civicrm-demo-wp                          -b master          civicrm-demo-wp
   git_cache_clone civicrm/org.civicoop.civirules                   -b master          civicrm/civicrm/tools/extensions/org.civicoop.civirules

@@ -1804,6 +1804,23 @@ function git_cache_setup_id() {
 }
 
 ###############################################################################
+## Fetch one of the main CiviCRM repos
+##
+## usage: git_civicrm_clone <REPO_NAME> <VERSION> <RELATIVE_PATH>
+## ex: git_civicrm_clone civicrm-packages 6.16.11+esr core/packages
+function git_civicrm_clone() {
+  local repoName="$1"
+  local version="$2"
+  local path="$3"
+
+  if [[ $version = *esr* ]]; then
+    git_cache_clone "esr/$repoName" -b "$version" "$path"
+  else
+    git_cache_clone "civicrm/civicrm-$repoName" -b "$version" "$path"
+  fi
+}
+
+###############################################################################
 ## Update a common cache and then clone it
 ## usage: git_cache_clone <cache-id> <clone-options...>
 ## example: git_cache_clone civicrm/civicrm-core -b 5.99 --depth 1 /tmp/my-core
