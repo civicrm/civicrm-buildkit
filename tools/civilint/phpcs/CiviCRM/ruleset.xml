@@ -8,9 +8,7 @@
   <!-- Include upstream Drupal standard -->
   <rule ref="Drupal">
     <!-- CIVICRM: Troubling / impractical checks -->
-    <exclude name="Squiz.PHP.NonExecutableCode.Unreachable"/>
     <exclude name="Generic.CodeAnalysis.UselessOverridingMethod.Found"/>
-    <exclude name="PEAR.Functions.ValidDefaultValue.NotAtEnd"/>
 
     <exclude name="Drupal.Arrays.Array.LongLineDeclaration"/>
     <exclude name="Drupal.Commenting.ClassComment.Missing"/>
@@ -21,7 +19,6 @@
     <exclude name="Drupal.Commenting.DocComment.LongFullStop"/>
     <exclude name="Drupal.Commenting.DocComment.LongNotCapital"/>
     <exclude name="Drupal.Commenting.DocComment.MissingShort"/>
-    <exclude name="Drupal.Commenting.DocComment.NonParamGroup"/>
     <exclude name="Drupal.Commenting.DocComment.ParamGroup"/>
     <exclude name="Drupal.Commenting.DocComment.ParamNotFirst"/>
     <exclude name="Drupal.Commenting.DocComment.ShortFullStop"/>
@@ -40,13 +37,10 @@
     <exclude name="Drupal.Commenting.FileComment.SpacingAfterComment"/>
     <exclude name="Drupal.Commenting.FileComment.NamespaceNoFileDoc"/>
     <exclude name="Drupal.Commenting.FileComment.WrongStyle"/>
-    <exclude name="Drupal.Commenting.FunctionComment.EmptyThrows"/>
     <exclude name="Drupal.Commenting.FunctionComment.IncorrectParamVarName"/>
-    <exclude name="Drupal.Commenting.FunctionComment.IncorrectVarType"/>
     <exclude name="Drupal.Commenting.FunctionComment.Missing"/>
     <exclude name="Drupal.Commenting.FunctionComment.InvalidReturn"/>
     <exclude name="Drupal.Commenting.FunctionComment.InvalidReturnVoid"/>
-    <exclude name="Drupal.Commenting.FunctionComment.MissingFile"/>
     <exclude name="Drupal.Commenting.FunctionComment.MissingParamComment"/>
     <exclude name="Drupal.Commenting.FunctionComment.MissingParamType"/>
     <exclude name="Drupal.Commenting.FunctionComment.MissingReturnComment"/>
@@ -55,10 +49,7 @@
     <exclude name="Drupal.Commenting.FunctionComment.ParamCommentIndentation"/>
     <exclude name="Drupal.Commenting.FunctionComment.ParamCommentNewLine"/>
     <exclude name="Drupal.Commenting.FunctionComment.ParamCommentNotCapital"/>
-    <exclude name="Drupal.Commenting.FunctionComment.ReturnNotRequired"/>
     <exclude name="Drupal.Commenting.FunctionComment.ThrowsComment"/>
-    <exclude name="Drupal.Commenting.FunctionComment.TypeHintMissing"/>
-    <exclude name="Drupal.Commenting.FunctionComment.VoidReturn"/>
     <exclude name="Drupal.Commenting.GenderNeutralComment"/>
     <exclude name="Drupal.Commenting.InlineComment.DocBlock"/>
     <exclude name="Drupal.Commenting.InlineComment.InvalidEndChar"/>
@@ -68,20 +59,15 @@
     <exclude name="Drupal.Commenting.InlineComment.SpacingBefore"/>
     <exclude name="Drupal.Commenting.InlineComment.WrongStyle"/>
     <exclude name="Drupal.Commenting.InlineVariableComment.VarInline"/>
-    <exclude name="Drupal.Commenting.VariableComment.IncorrectParamVarName"/>
     <exclude name="Drupal.Commenting.VariableComment.Missing"/>
     <exclude name="Drupal.Commenting.TodoComment"/>
     <exclude name="SlevomatCodingStandard.Commenting.ForbiddenComments"/>
     <!-- The old "coder" and new "coder" were diametrically opposed on "strict_types" spacing -->
     <exclude name="SlevomatCodingStandard.TypeHints.DeclareStrictTypes"/>
     <exclude name="SlevomatCodingStandard.ControlStructures.RequireNullCoalesceOperator"/>
-    <exclude name="SlevomatCodingStandard.PHP.ShortList"/>
     <exclude name="Drupal.Files.LineLength.TooLong"/>
     <exclude name="Drupal.Formatting.MultipleStatementAlignment.NotSame"/>
-    <exclude name="Squiz.Functions.MultiLineFunctionDeclaration.OneParamPerLine"/>
     <exclude name="Drupal.Functions.MultiLineFunctionDeclaration"/>
-    <exclude name="Drupal.Classes.PropertyDeclaration.Underscore"/>
-    <exclude name="PSR2.Classes.PropertyDeclaration.StaticBeforeVisibility"/>
     <exclude name="PSR2.Classes.PropertyDeclaration.Underscore"/>
     <exclude name="Drupal.WhiteSpace.ScopeIndent.IncorrectExact"/>
 
@@ -94,7 +80,6 @@
     <exclude name="Drupal.NamingConventions.ValidClassName.NoUnderscores"/>
     <exclude name="Drupal.NamingConventions.ValidClassName.NoUpperAcronyms"/>
     <exclude name="Drupal.NamingConventions.ValidClassName.StartWithCapital"/>
-    <exclude name="Drupal.NamingConventions.ValidClassName.StartWithCaptial"/>
     <exclude name="Drupal.NamingConventions.ValidFunctionName.InvalidName"/>
     <exclude name="Drupal.NamingConventions.ValidFunctionName.NotCamelCaps"/>
     <exclude name="Drupal.NamingConventions.ValidFunctionName.ScopeNotCamelCaps"/>
