@@ -13,10 +13,10 @@ pushd "$WEB_ROOT/web"
   drupal7_po_download "${CIVICRM_LOCALES:-de_DE}" drupal-7.x views-7.x-3.x
 
   pushd sites/all/modules
-    git_cache_clone "civicrm/civicrm-core"                                -b "$CIVI_VERSION"      civicrm
-    git_cache_clone "civicrm/civicrm-drupal"                              -b "7.x-$CIVI_VERSION"  civicrm/drupal
-    git_cache_clone "civicrm/civicrm-packages"                            -b "$CIVI_VERSION"      civicrm/packages
-    api4_download_conditional civicrm                                                                civicrm/ext/api4
+    git_civicrm_clone "core"                                "$CIVI_VERSION"      civicrm
+    git_civicrm_clone "drupal"                              "7.x-$CIVI_VERSION"  civicrm/drupal
+    git_civicrm_clone "packages"                            "$CIVI_VERSION"      civicrm/packages
+    api4_download_conditional civicrm                                            civicrm/ext/api4
 
     civicrm_l10n_setup civicrm
 
