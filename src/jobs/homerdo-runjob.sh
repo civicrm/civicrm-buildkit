@@ -202,8 +202,11 @@ function do_pick_image() {
 ## Use this to download common tools or warm-up common caches. Anything you
 ## do during "setup" will may be re-used in future calls.
 ##
-## Do not use this for the heavy-lifting of job execution. You probably
-## should NOT retrieve any unapproved/PR content.
+## Do not use this for the heavy-lifting of job execution. You should NOT
+## retrieve any unapproved/PR content.
+##
+## On most invocations, this does negligible work. However, every few hours
+## ($TTL_TOOLS, $TTL_BLDTYPE) it may do a heavier update.
 
 function do_setup() {
   echo >&2 "[$USER] Run setup for request $REQUEST"
@@ -216,6 +219,7 @@ function do_setup() {
     git clone https://github.com/civicrm/civicrm-buildkit "$BKIT"
   fi
 
+  ## Update the buildkit tools and the main git-cache.
   if is_stale "$BKIT/.ttl-tools" "$TTL_TOOLS" "$GLOBAL_MARKER" ; then
     (cd "$BKIT" && git checkout -- package-lock.json composer.lock && git pull)
     # (cd "$BKIT" && nix-shell -A "$BKPROF" --run './bin/civi-download-tools')
@@ -223,17 +227,25 @@ function do_setup() {
     touch "$BKIT/.ttl-tools"
   fi
 
-  ## Every few hours, the "setup" does a trial run to re-warm caches.
-  ## (It might preferrable to get composer+npm to use a general HTTP cache, but this will work for now.)
+  ## Update any other caches. To do this, we actually do a full trial-run of
+  ## `civibuild download` with the desired BLDTYPE and CIVIVER but no PATCHes.
+  ## Practically, this covers dist-tarballs fetched via composer/packagist.
+  ##
+  ## (Ideally, we could have a localhost service to cache these things. However,
+  ## composer's protocol is not amenable to basic HTTP proxy-cache, and the official
+  ## implementation is too expensive. So we accommodate the default cache.)
   safe_delete "$BKIT/build/warmup" "$BKIT/build/warmup.sh"
-  if [[ -d "$BKIT/app/config/$BLDTYPE" && "$BLDTYPE" =~ ^(drupal|drupal8|drupal9|backdrop|wp|standalone)-(empty|clean|demo)$ ]]; then
-    local flag_file="$BKIT/.ttl-$BLDTYPE"
+  local civi_ver=${CIVIVER:-master}
+  if [[ -d "$BKIT/app/config/$BLDTYPE" && "$BLDTYPE" =~ ^(drupal|drupal8|drupal9|backdrop|wp|standalone)-(empty|clean|demo)$ && "$civi_ver" =~ ^[[:alnum:].+-]+$ ]]; then
+    local flag_file="$BKIT/.ttl-$BLDTYPE-$civi_ver"
     if is_stale "$flag_file" "$TTL_BLDTYPE" "$GLOBAL_MARKER" ; then
       safe_delete "$BKIT/build/warmup" "$BKIT/build/warmup.sh"
-      (cd "$BKIT" && nix-shell -A "$BKPROF" --run "civibuild download warmup --type $BLDTYPE")
+      (cd "$BKIT" && nix-shell -A "$BKPROF" --run "civibuild download warmup --type $BLDTYPE --civi-ver $civi_ver")
       safe_delete "$BKIT/build/warmup" "$BKIT/build/warmup.sh"
       touch "$flag_file"
     fi
+  else
+    echo >&2 "WARNING: No cache warmup for BLDTYPE=$BLDTYPE, CIVIVER=$CIVIVER"
   fi
 
   # echo "EXEC: Start pre-setup shell. Press Ctrl-D to finish pre-run shell." && bash
