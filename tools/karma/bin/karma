@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+## The tools/karma/ folder. Resolved from this script's real path, because
+## it is usually run through a symlink (e.g. buildkit's bin/karma).
+KARMA_DIR=$(dirname "$(dirname "$(readlink -f "$0")")")
+
+## Allow karma.conf.js in project directories (e.g. civicrm-core) to require('civicrm-cv')
+## and karma plugins from tools/karma/node_modules.
+export NODE_PATH="$KARMA_DIR/node_modules${NODE_PATH:+:$NODE_PATH}"
+
+exec "$KARMA_DIR/node_modules/.bin/karma" "$@"

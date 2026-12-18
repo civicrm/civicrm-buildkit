@@ -9,6 +9,10 @@ this changelog.
 
 Drop PHP 7.4
 
+`karma` and related artifacts (_`jasmine`, `karma-junit-reporter`, etc_) moved into `tools/karma/`.
+
+No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
+
 ### v26.03.0 => v26.11.0
 
 `civilint` and related artifacts (_`phpcs`, `phpcs-civi`, etc_) moved into `tools/civilint/`.
