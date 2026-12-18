@@ -33,7 +33,7 @@ SPOOL="/var/local/runjob"
 ## Main
 function main() {
   trap on_shutdown EXIT
-  assert_spoooldir
+  assert_spooldir
   case "$1" in
     all)         do_all ; ;;
     request)     do_request ; ;;
@@ -440,7 +440,7 @@ function safe_delete() {
   done
 }
 
-function assert_spoooldir() {
+function assert_spooldir() {
   if [[ -z "$SPOOL" ]]; then
     fatal "No SPOOL folder specified"
   fi
