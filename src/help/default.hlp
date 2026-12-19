@@ -11,7 +11,7 @@ civibuild [options] command
   [32mdownload[0m              Downloads a build but does not install it
   [32minstall[0m               Install a build
   [32mreinstall[0m             Reinstall a build
-  [32mdestroy[0m               Destroy all data about a particular build
+  [32mdestroy[0m               Destroy a build's files and DBs (keeps snapshots, unless --snapshots)
   [32mlist[0m                  Display a list of build-names found in the build directory
   [32medit [0m                 Edit the config file for a build or snapshot
   [32mshow[0m                  Show key details about the build

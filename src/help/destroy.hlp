@@ -1,8 +1,17 @@
 [33mUsage:[0m
-  destroy <build-name>
+  destroy <build-name> [options]
 
 [33mArguments:[0m
 [32m  <build-name>[0m           The name of the build to destroy
+
+[33mOptions:[0m
+[32m  --snapshots[0m            Also delete the build's snapshots [Optional]
+[32m  --snapshot <name>[0m      The name of the snapshot subdirectory. (If omitted, assume <build-name>) [Optional]
+
+[33mDescription:[0m
+  Deletes the build's code, config files, databases and DB clones.
+  Snapshots are kept by default, so you can recreate the build and run "restore".
+  With --snapshots, it also deletes the snapshots <name> and <name>--<ms-id>.
 
 [33mNB:[0m For more civibuild documentation see https://docs.civicrm.org/dev/en/latest/tools/civibuild/
 

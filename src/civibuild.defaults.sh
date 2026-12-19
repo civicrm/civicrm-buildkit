@@ -102,6 +102,9 @@ FORCE_DOWNLOAD=
 ## Whether to destroy pre-existing DB's
 FORCE_INSTALL=
 
+## Whether "civibuild destroy" should also delete the build's snapshots [non-persistent]
+DESTROY_SNAPSHOTS=
+
 ## Whether the site has been previously installed
 IS_INSTALLED=
 
