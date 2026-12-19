@@ -256,6 +256,10 @@ function civibuild_parse() {
         shift
         ;;
 
+      --snapshots)
+        DESTROY_SNAPSHOTS=1
+        ;;
+
       --title)
         CMS_TITLE="$1"
         shift
