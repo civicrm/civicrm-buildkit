@@ -3,9 +3,13 @@
  */
 fetchTarball {
 
+  ## Unofficial backports circa Dec 20, 2026; update php81-php86
+  url = "https://github.com/nixos/nixpkgs/archive/452f3020967d69849a4fa930d8d476294b0a72ec.tar.gz";
+  sha256 = "086dbk8adwvrycjncax0ld2saqjlqmbk78jipmqdy16zdfkh8wk0";
+
   ## Unofficial backports circa Nov 19, 2026; update php81-php86
-  url = "https://github.com/nixos/nixpkgs/archive/aa6d5c8e794f456e97dbb8a5bcaa65d6843bc8c9.tar.gz";
-  sha256 = "04m7fy7dlhjmsn44790dpqhwk00qm85sglhhmx4jzybkzra7qvb6";
+  # url = "https://github.com/nixos/nixpkgs/archive/aa6d5c8e794f456e97dbb8a5bcaa65d6843bc8c9.tar.gz";
+  # sha256 = "04m7fy7dlhjmsn44790dpqhwk00qm85sglhhmx4jzybkzra7qvb6";
 
   ## Unofficial backports circa Oct 22, 2026; fix php2shell; add php 8.6rc
   # url = "https://github.com/nixos/nixpkgs/archive/ce646e4761294b9daf6f7c7b28900491a09e7be8.tar.gz";
