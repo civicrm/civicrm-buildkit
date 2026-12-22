@@ -34,45 +34,6 @@ in rec {
     buildInputs = [ ];
   };
 
-  xdebug2 = buildPecl {
-    version = "2.8.1";
-    pname = "xdebug";
-    sha256 = "080mwr7m72rf0jsig5074dgq2n86hhs7rdbfg6yvnm959sby72w3";
-    doCheck = true;
-    checkTarget = "test";
-    zendExtension = true;
-  };
-
-  xdebug3 = buildPecl {
-    ## XDebug 3.1 supports php72, php73, php74, php80, php81 (https://xdebug.org/docs/compat)
-    version = "3.1.6";
-    pname = "xdebug";
-    sha256 = "VU7KC01be5PLIlj6sLC9hMyHIedDIqIlXBThN8vK1dI=";
-    doCheck = true;
-    checkTarget = "test";
-    zendExtension = true;
-  };
-
-  xdebug32 = buildPecl {
-    ## XDebug 3.2 supports php80, php81, php82 (https://xdebug.org/docs/compat)
-    version = "3.2.2";
-    pname = "xdebug";
-    sha256 = "9Id3Nx+Qy7MV6k6ggqHt5nZbz7NdfWNWq49x/W38wVc=";
-    doCheck = true;
-    checkTarget = "test";
-    zendExtension = true;
-  };
-
-  xdebug33 = buildPecl {
-    ## XDebug 3.3 supports php80, php81, php82, php83 (https://xdebug.org/docs/compat)
-    version = "3.3.1";
-    pname = "xdebug";
-    sha256 = "TrTuJwu8xfFBlcOPbuWFgOAHz0iGzjLhFDAxirW8IxU=";
-    doCheck = true;
-    checkTarget = "test";
-    zendExtension = true;
-  };
-
   xdebug34 = buildPecl {
     ## XDebug 3.4 supports php81, php82, php83, php84 (https://xdebug.org/docs/compat)
     version = "3.4.0";
