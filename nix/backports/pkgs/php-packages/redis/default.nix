@@ -6,7 +6,7 @@
 }:
 
 let
-  version = "6.3.0";
+  version = "6.4.0RC3";
 in
 buildPecl {
   inherit version;
@@ -16,7 +16,7 @@ buildPecl {
     repo = "phpredis";
     owner = "phpredis";
     rev = version;
-    hash = "sha256-mdphyUG4OUc1PBEA5Ub1X9afFDMJ5+HoXH4WnmeAKpE=";
+    hash = "sha256-DqJCqoP/Q7bSXcoxNq4G6LruHmeOiSoDLb05+Hg1b2I=";
   };
 
   internalDeps = with php.extensions; [ session ];

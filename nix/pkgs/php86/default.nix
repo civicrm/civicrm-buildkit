@@ -16,8 +16,8 @@ let
 in pkgs.php86.buildEnv {
 
   ## EVALUATE: apcu_bc apcu
-  ## TODO: memcached redis yaml (currently not working during RC)
-  extensions = { all, enabled }: with all; enabled++ [ phpExtras.xdebug36 tidy imagick opcache ];
+  ## TODO: memcached  (currently not working during RC)
+  extensions = { all, enabled }: with all; enabled++ [ phpExtras.xdebug36 tidy imagick opcache redis yaml ];
   extraConfig = phpIniSnippet1 + phpIniSnippet2;
 
 }
