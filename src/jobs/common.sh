@@ -339,10 +339,14 @@ function xcivilint() {
   assert_common WORKSPACE_HTML WORKSPACE_CHECKSTYLE
 
   ## Create text+html renderings
-  echo "---- Full Report ----"
-  set +e
-    git diff --name-only "$baseBranch.." | civilint - | tee "$WORKSPACE_HTML/civilint.txt"
-  set -e
+  echo "---- Generate Report: civilint.txt ----"
+  if git diff --name-only "$baseBranch.." | civilint - | tee "$WORKSPACE_HTML/civilint.txt" ; then
+    echo "Style passed (civilint.txt)"
+  else
+    echo "Style error (civilint.txt)"
+  fi
+
+  echo "---- Generate Report: civilint.html ----"
   (
     echo "<html>"
     echo "<h1>civilint: ${description}</h1>"
@@ -352,11 +356,13 @@ function xcivilint() {
     echo "</pre></html>"
   ) > "$WORKSPACE_HTML/civilint.html"
 
+
+  echo "---- Generate Report: checkstyle ($WORKSPACE_CHECKSTYLE) ----"
   ## Create CheckStyle XML rendering
   if git diff --name-only "$baseBranch.." | civilint --checkstyle "$WORKSPACE_CHECKSTYLE" - ; then
-    echo "Style passed"
+    echo "Style passed (checkstyle)"
   else
-    echo "Style error"
+    echo "Style error (checkstyle)"
     exit 1
   fi
 }
