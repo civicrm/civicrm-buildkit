@@ -4,7 +4,7 @@ let
 in
 pkgs.php85.buildEnv {
 
-  ## TODO: phpExtras.xdebug34 imagick apcu imap(not-really-used)
+  ## TODO: phpExtras.xdebug36 apcu imap(not-really-used)
   extensions =
     { all, enabled }:
     with all;
