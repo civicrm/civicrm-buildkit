@@ -44,5 +44,5 @@ import <nixpkgs-25.05> {
 ## Verification
 
 ```sh
-nix-build --no-out-link trial81.nix trial82.nix trial83.nix trial84.nix trial85.nix trial86.nix
+nix-build --no-out-link examples/trial81.nix examples/trial82.nix examples/trial83.nix examples/trial84.nix examples/trial85.nix examples/trial86.nix
 ```

@@ -1,8 +1,8 @@
 let
-  pkgs = import ./. { };
+  pkgs = import ../. { };
 
 in
-pkgs.php84.buildEnv {
+pkgs.php85.buildEnv {
 
   ## TODO: phpExtras.xdebug34 imagick apcu imap(not-really-used)
   extensions =
@@ -10,11 +10,12 @@ pkgs.php84.buildEnv {
     with all;
     enabled
     ++ [
-      tidy
-      yaml
+      imagick
       memcached
       opcache
       redis
+      tidy
+      yaml
     ];
 
 }

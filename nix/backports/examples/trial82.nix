@@ -1,8 +1,8 @@
 let
-  pkgs = import ./. { };
+  pkgs = import ../. { };
 
 in
-pkgs.php81.buildEnv {
+pkgs.php82.buildEnv {
 
   ## TODO: apcu_bc tidy
   extensions =
