@@ -340,7 +340,11 @@ function xcivilint() {
 
   ## Create text+html renderings
   echo "---- Generate Report: civilint.txt ----"
-  if git diff --name-only "$baseBranch.." | civilint - | tee "$WORKSPACE_HTML/civilint.txt" ; then
+  set +e
+    git diff --name-only "$baseBranch.." | civilint - | tee "$WORKSPACE_HTML/civilint.txt"
+    status=${PIPESTATUS[1]}
+  set -e
+  if [ "$status" -eq 0 ]; then
     echo "Style passed (civilint.txt)"
   else
     echo "Style error (civilint.txt)"
