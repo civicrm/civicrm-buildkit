@@ -47,4 +47,17 @@ in rec {
     zendExtension = true;
   };
 
+  xdebug36 = buildPecl {
+    ## XDebug 3.6 supports php82, php83, php84, php85, php86 (https://xdebug.org/docs/compat)
+    version = "3.6.0alpha1";
+    pname = "xdebug";
+    src = pkgs.fetchurl {
+      url = "https://xdebug.org/files/xdebug-3.6.0alpha1.tgz";
+      sha256 = "sha256-X0ZN+7ovKuw4T5oQy0LL+ys8BydLcEkcRggLcHJx/N4=";
+    };
+    doCheck = true;
+    checkTarget = "test";
+    zendExtension = true;
+  };
+
 }

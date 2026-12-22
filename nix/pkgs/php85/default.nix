@@ -16,7 +16,7 @@ let
 in pkgs.php85.buildEnv {
 
   ## EVALUATE: apcu_bc apcu
-  extensions = { all, enabled }: with all; enabled++ [ tidy yaml memcached imagick opcache redis xdebug ];
+  extensions = { all, enabled }: with all; enabled++ [ tidy yaml memcached imagick opcache redis phpExtras.xdebug36 ];
   extraConfig = phpIniSnippet1 + phpIniSnippet2;
 
 }
