@@ -20,7 +20,7 @@ in pkgs.php81.buildEnv {
     let
       filteredEnabled = builtins.filter (ext: ext != all.imap) enabled;
     in
-      with all; filteredEnabled ++ [ phpExtras.xdebug3 redis tidy apcu yaml memcached imagick opcache phpExtras.runkit7_4 ];
+      with all; filteredEnabled ++ [ phpExtras.xdebug34 redis tidy apcu yaml memcached imagick opcache phpExtras.runkit7_4 ];
   extraConfig = phpIniSnippet1 + phpIniSnippet2;
 
 }
