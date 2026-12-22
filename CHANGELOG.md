@@ -7,11 +7,10 @@ this changelog.
 
 ### v26.12.0
 
-Drop PHP 7.4
-
-`karma` and related artifacts (_`jasmine`, `karma-junit-reporter`, etc_) moved into `tools/karma/`.
-
-No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
+* `karma`: `karma` and related artifacts (_`jasmine`, `karma-junit-reporter`, etc_) moved into `tools/karma/`.
+* `npm`: No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
+* __Nix__: Drop `php74`
+* __Nix__: Drop old PECLs (timecop, xdebug <3.4, runkit7_{3,2,1})
 
 ### v26.03.0 => v26.11.0
 
