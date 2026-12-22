@@ -15,15 +15,6 @@ let
 
 in rec {
 
-  timecop = buildPecl {
-    pname = "timecop";
-    version = "1.2.10";
-    sha256 = "1c74k2dmpi9naipsnagrqcaxii2h82m2mhdrxgdalrshgkpv0vdh";
-    configureFlags = [ ];
-    nativeBuildInputs = [ pkgs.pkg-config ];
-    buildInputs = [ ];
-  };
-
   ## runkit7 v4.x: Only series to support PHP 8
   runkit7_4 = buildPecl {
     pname = "runkit7";
