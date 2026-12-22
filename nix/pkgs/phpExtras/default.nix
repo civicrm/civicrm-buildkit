@@ -35,12 +35,12 @@ in rec {
   };
 
   xdebug34 = buildPecl {
-    ## XDebug 3.4 supports php81, php82, php83, php84 (https://xdebug.org/docs/compat)
-    version = "3.4.0";
+    ## XDebug 3.4 supports php80, php81, php82, php83, php84 (https://xdebug.org/docs/compat)
+    version = "3.4.7";
     pname = "xdebug";
     src = pkgs.fetchurl {
-      url = "https://xdebug.org/files/xdebug-3.4.0.tgz";
-      sha256 = "sha256-iWZ7jQSq8EwCPrEJkA4czpfKOfl/Lz8kGZYwzA4cx30";
+      url = "https://xdebug.org/files/xdebug-3.4.7.tgz";
+      sha256 = "sha256-dZKSNQHj/bl0GtNbkOCPxrPF3THq3EyDt7PJ3aBieyQ=";
     };
     doCheck = true;
     checkTarget = "test";
