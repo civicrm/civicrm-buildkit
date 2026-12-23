@@ -41,6 +41,9 @@ $ civiadvisory validate
 # Finalize all drafts, filling in details about the actual versions+dates
 $ civiadvisory publish --fix=1.10.2,1.11.0
 Updated .security/CIVI-CONTRIB-XXX-XXX.md
+
+# Export to other formats
+$ civiadvisory export --to=/tmp/export
 ```
 
 ## Usage: Tool Developer
@@ -60,5 +63,5 @@ $ civiadvisory inspect .security/CIVI-SA-XXX-XXX.md | json_pp
 
 ## Documentation / Specifications
 
-* [cli.md](doc/cli.md): Describe CLI interface in more detail
-* [file-format.md](doc/file-format.md): Describe file-format and fields
+* [cli.md](docs/cli.md): Describe CLI interface in more detail
+* [file-format.md](docs/file-format.md): Describe file-format and fields

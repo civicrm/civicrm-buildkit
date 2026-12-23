@@ -60,24 +60,26 @@ Each situation calls for a different mix of fields. The schema is identified by 
 
 | Schema           | Field                    | Type          |  Description |
 | ---------------- | ------------------------ | ------------- |-----------------------
-| `*`              | `schema`                 | Text          | Identify the schema of the document
-| `*`              | `id`                     | Text          | String like `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`
-| `civi-contrib-*` | `extensionKey`           | Text          | Copy from `info.xml`.
-| `civi-contrib-*` | `extensionTitle`         | Text          | Copy from `info.xml`.
-| `civi-sa-*`      | `subsystem`              | Text          | If the problem occurs within a distinct part of core, then identify it. Ex: "APIv4", "CiviEvent", "Form Builder", or "Search Kit"
-| `*`              | `securityAnalysis`       | Object        | Structured break-down of the severity of security problem. Key indicates the type of analysis. (Currently, "drupal" guidelines derived from NISTIR 7864.) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
-| `*`              | `securityRisk`           | Enum          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", Highly Critical"
-| `*`              | `title`                  | Text          | Brief title. See style-guide.
-| `*`              | `description`            | Markdown      | See style-guide.
-| `*`              | `solutions`              | Markdown      | See style-guide.
-| `*`              | `credits`                | Markdown-List | See style-guide.
-| `*`              | `cve`                    | Text          | (Optional) CVE tracking number
-| `*`              | `references`             | List          | (Optional) List of third-party identifiers that correspond to this advisory
-| `civi-*-publish` | `internal_references`    | List          | List of internal identifiers (MRs/Issues) that correspond to this advisory
-| `civi-*-draft`   | `startVersions`          | List          | List of versions which introduced the problem. This is usually one version, but it may be multiple if you maintain concurrent lines of patch-updates.  Ex: `["1.5.12","1.6.3"]` If unknown, leave blank to imply _all_ old versions.
-| `civi-*-publish` | `affectVersions`         | Mixed         | List of version-constraints to identify affected versions. Ex: `[["BETWEEN","1.5.12","1.5.19"],["BETWEEN","1.6.3","1.6.9"]]`
-| `civi-*-publish` | `fixVersions`            | List          | List of versions which specifically introduced the fix. This is usually one version, but  it may be multiple if you maintain concurrent lines of patch-updates. Ex: `["1.5.20", "1.6.10"]`
-| `civi-*-publish` | `publicationDate`        | Text          | Date in `YYYY-MM-DD` format.
+| `*`              | `schema`                 | `Text`          | Identify the schema of the document
+| `*`              | `id`                     | `Text`          | String like `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`. (Each `X` is one of: `23456789CFGHJMPQRVWX`) (FIXME: This is uppercase version of GHSA alphabet. But we're uppercase. Maybe swap some letters for distinctiveness, like `C<=>A` or `C<=>L`.)
+| `civi-contrib-*` | `extensionKey`           | `Text`          | Copy from `info.xml`.
+| `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
+| `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`
+| `civi-sa-*`      | `subsystem`              | `Text`          | If the problem occurs within a distinct part of core, then identify it. Ex: "APIv4", "CiviEvent", "Form Builder", or "Search Kit"
+| `*`              | `vulnerabilities`        | `List[Enum]`    | Any of: "Access Bypass", "Arbitrary PHP Code Execution", 'Cross Site Request Forgery", "cross Site Scripting", "Infomration Disclosure", "Open Redirect", "Other", "SQL Injection"
+| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. (Currently, "drupal" guidelines derived from NISTIR 7864.) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
+| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", Highly Critical"
+| `*`              | `title`                  | `Text`          | Brief title. See style-guide.
+| `*`              | `description`            | `Markdown`      | See style-guide.
+| `*`              | `solutions`              | `Markdown`      | See style-guide.
+| `*`              | `credits`                | `Markdown-List` | See style-guide.
+| `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
+| `*`              | `references`             | `List[Text]`    | (Optional) List of third-party identifiers that correspond to this advisory
+| `civi-*-publish` | `internal_references`    | `List[Text]`    | List of internal identifiers (MRs/Issues) that correspond to this advisory
+| `civi-*-draft`   | `startVersions`          | `List[Version]` | List of versions which introduced the problem. This is usually one version, but it may be multiple if you maintain concurrent lines of patch-updates.  Ex: `["1.5.12","1.6.3"]` If unknown, leave blank to imply _all_ old versions.
+| `civi-*-publish` | `affectVersions`         | `Mixed`         | List of version-constraints to identify affected versions. Affected if ANY ONE item matches. Operators are `BETWEEN`, `<`, `<=`, `>`, `>=`. Ex: `[["BETWEEN","1.5.12","1.5.19"],["BETWEEN","1.6.3","1.6.9"]]` or `[["<", "1.2.3"]]`
+| `civi-*-publish` | `fixVersions`            | `List[Version]` | List of versions which specifically introduced the fix. This is usually one version, but  it may be multiple if you maintain concurrent lines of patch-updates. Ex: `["1.5.20", "1.6.10"]`
+| `civi-*-publish` | `publicationDate`        | `Text`          | Date in `YYYY-MM-DD` format.
 
 ## Meta Discussion
 
