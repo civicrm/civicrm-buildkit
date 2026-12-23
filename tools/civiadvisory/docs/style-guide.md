@@ -37,6 +37,13 @@
 * The first solution should be to upgrade.
 * If there are multiple parts of the solution, clearly indicate if these are __alternative steps__ or __combined steps__.
 
+## Credits
+
+* __Workflow, Draft Advisory__: Add the _reporter(s)_ from the beginning.
+* __Workflow, Published Advisory__: Add the _developers/reviewers_ when the advisory is published. (The list can be built from Gitlab, and it may continue changing up until the moment of publication.)
+* __Formatting__: List contributors with full name (and optional organization).
+* __Ordering__: List contributors alphabetically (by full name)
+
 ## Abbreviations
 
 * `SQLI`: SQL Injection
