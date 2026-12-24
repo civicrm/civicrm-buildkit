@@ -23,7 +23,8 @@ Guidelines for writing code in this project:
     * To facilitate unit-testing and education, provide an `examples/` folder with several `*.md` and `*.json` examples.
 * Caching
     * Gitlab API calls for scanning issues/merge-requests should be cached.
-    * If present, respect an env-var `CIVIADVISORY_CACHE_TTL` (seconds). Default to 30 minutes.
+    * If present, respect an env-var `CIVIADVISORY_CACHE_TTL` (seconds). Default to 20 minutes.
+    * If `--latest` is specified on any command, then all cache-reads fail. Cache items should be refreshed.
 * [XDG Compliance](https://specifications.freedesktop.org/basedir/latest/)
     * If storing data (such as cache-files or credentials), follow XDG guidelines. Thus:
     * Cache data: `${XDG_CACHE_HOME:-$HOME/.cache}/civiadvisory` (*on Windows, subsitute HOME<=>USERPROFILE*)

@@ -39,7 +39,7 @@ and it is easier to edit in your favorite text editor.
 Validate that the files satisfy the expected schema.
 
 ```bash
-civiadvisory validate [--out=table,checkstyle-xml] [--overwrite] [FILES...]
+civiadvisory validate [--out=table,checkstyle-xml] [--overwrite] [-L|--latest] [FILES...]
 ```
 
 General rules:
@@ -67,7 +67,7 @@ Here are some possible validation errors:
 | `document-parse` | Ensure that document is parseable. This would indicate major syntax error.
 | `document-roundtrip` | Ensure that document is re-saveable. (No different from original document, modulo trailing whitespace.)
 | `id-malformed` | Should be `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`.
-| `id-conflicted` | Ensure that `id` is unique. (No pre-existing published advisory.) <br/><br/>Disregard if `--overwrite` is specified. <br/><br/> Cross reference with `HEAD https://civicrm.org/advisory/{id}`.
+| `id-conflicted` | Ensure that `id` is unique. (No pre-existing published advisory.) <br/><br/>Disregard if `--overwrite` is specified. <br/><br/> Cross reference with `HEAD https://civicrm.org/advisory/{id}` and cache results.
 | `{field}-empty` | Ensure that required fields are set.
 | `{field}-malformed` | Ensure that enums and version-expressions are well-formed.
 | `{field}-fixme` | Check for common placeholders like "FIXME"
@@ -78,14 +78,14 @@ Here are some possible validation errors:
 Convert from draft format to final format.
 
 ```bash
-civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [--overwrite] [FILES...]
+civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [--overwrite] [-L|--latest] [FILES...]
 ```
 
 General rules:
 
 * If `[FILES...]` is empty, then use `glob(".security/*.md")`.
 * Skip previously published files (`schema==civi-*-publish`). Only process drafts (`schema==civi-*-draft`).
-* All drafts must pass `civi-*-draft` validation. (Delegate to `civiadvisory validate`. Pass-through `--overwrite` if appropriate.)
+* All drafts must pass `civi-*-draft` validation. (Delegate to `civiadvisory validate`. As appropriate, pass-through `--overwrite` and `--latest`.)
 * If `--fix` is not specified, then prompt user (or fail for non-interactive usage).
 * If `--date` is unspecified, then use current date.
 * If we do not have a Gitlab API key, then delegate to `civiadvisory auth`.
