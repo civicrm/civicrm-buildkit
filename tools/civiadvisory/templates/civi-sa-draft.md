@@ -5,7 +5,7 @@ repo: FIXME
 subsystem: FIXME
 title: FIXME
 vulnerabilities: []
-startVersions: []
+startVersion: ">= FIXME"
 securityAnalysis: 
   drupal: "AC:?/A:?/CI:?/II:?/E:?/TD:?"
 

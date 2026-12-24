@@ -51,7 +51,7 @@ By default, validation errors are printed as an ASCII table:
 | severity | file                              | line       | error
 | -------- | --------------------------------- | ---------- | -----------
 | error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 10         | title-empty
-| error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 12         | startVersions-malformed
+| error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 12         | startVersion-malformed
 | error    | .security/CIVI-CONTRIB-2026-456-DEF.md | 0          | document-parse
 ```
 
@@ -87,8 +87,13 @@ General rules:
 * Collect history of Git, Gitlab-MR (discussion), and Gitlab-Issue (discussion)
 * Make the following alterations to the *.md file:
     * Change `schema` from `civi-*-draft` to `civi-*-publish`.
-    * Insert the `fixVersions` and `publicationDate`.
-    * Synthesize the `startVersions` and `fixVersions`. Produce the `affectVersions`.
+    * Insert the `publicationDate`.
+    * Compute and insert the `fixVersion`. We will map the `--fix` arg to a Composer-style constraint.
+        * The highest item in `--fix` is the final fix. This will use operator `>=`.
+        * Any other items in `--fix` are backports. These will use operator `~`.
+        * Combine with logical `OR`.
+        * Ex: `--fix=6.22.3` becomes `>= 6.22.3`
+        * Ex: `--fix=6.16.11+esr,6.20.5,6.21.1` becomes `~6.16.11+esr || ~6.20.5 || >= 6.21.1`
     * Fill-in `internal_references` (Gitlab-MR's and Gitlab-Issues).
     * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue).
 
@@ -109,7 +114,7 @@ General rules:
     | -- | -- | --
     | `{toPath}/index.json`               | General list of advisory IDs and full JSON.
     | `{toPath}/drupal.php`               | Executable script to import nodes on civicrm.org's Drupal. Similar to `examples/drupal/advisories.php`.
-    | `{toPath}/extension-advisories.php` | PHP data-export. Similar to `examples/pingback/extension-advisories.php`. (NOTE: The schema is mostly the same,  but some field names have shifted, eg `fixVersion` vs `fixVersions`. In this repo, we will use more accurate names like `fixVersions`. In the future, we may update pingback repo to match.)
+    | `{toPath}/extension-advisories.php` | PHP data-export. Similar to `examples/pingback/extension-advisories.php`. (NOTE: Update civicrm-pingback to accept new `startVersion` and `fixVersion` syntax.)
 
 ## Subcommand: Inspect
 

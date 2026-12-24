@@ -1,3 +1,10 @@
+> # META
+>
+> This repo provides draft specs. If the specs are agreed, then follow-up projects include:
+>
+> 1. Generate code from the specs. Pass-through the specs/docs.
+> 2. Update `civicrm-pingback` to use new format of `startVersion`/`fixVersion`.
+
 # civiadvisory
 
 ## Usage: Security Analyst/Developer

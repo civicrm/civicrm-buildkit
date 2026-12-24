@@ -14,7 +14,7 @@ For example, an incomplete draft might look like:
 schema: civi-sa-draft
 id: CIVI-SA-2026-123
 title: SQLI in Widget
-startVersions: ["6.9.5", "7.1.0"]
+startVersion: "~6.9.5 || >=7.1.0"
 ---
 # Description
 
@@ -76,9 +76,8 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
 | `*`              | `references`             | `List[Text]`    | (Optional) List of alternate identifiers that correspond to this advisory
 | `civi-*-publish` | `internal_references`    | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
-| `*`              | `startVersions`          | `List[Version]` | List of versions which introduced the problem. This is usually one version, but it may be multiple if you maintain concurrent lines of patch-updates.  Ex: `["1.5.12","1.6.3"]` If unknown, leave blank to imply _all_ old versions.
-| `civi-*-publish` | `affectVersions`         | `Mixed`         | List of version-constraints to identify affected versions. Affected if ANY ONE item matches. Operators are `BETWEEN`, `<`, `<=`, `=`, `>`, `>=`. Ex: `[["BETWEEN","1.5.12","1.5.19"],["BETWEEN","1.6.3","1.6.9"]]` or `[["<", "1.2.3"]]`
-| `civi-*-publish` | `fixVersions`            | `List[Version]` | List of versions which specifically introduced the fix. This is usually one version, but  it may be multiple if you maintain concurrent lines of patch-updates. Ex: `["1.5.20", "1.6.10"]`
+| `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one line of development will have one constraint (eg `>=1.23`). Projects with multiple lines of development may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
+| `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one line of development will have one constraint (eg `>=1.34`). Projects with multiple lines of development may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
 | `civi-*-publish` | `publicationDate`        | `Text`          | Date in `YYYY-MM-DD` format.
 
 ## Meta Discussion
