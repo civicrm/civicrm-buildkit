@@ -77,17 +77,15 @@ Here are some possible validation errors:
 Convert from draft format to final format.
 
 ```bash
-civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [--mode=new|update] [-L|--latest] [FILES...]
+civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [-L|--latest] [FILES...]
 ```
 
 General rules:
 
 * If `[FILES...]` is empty, then use `glob(".security/*.md")`.
-* If `--mode` is unspecified, then use `new`.
-* If `--mode=new`, then :
-    * Only process drafts (`schema==civi-*-draft`). Skip previously published files (`schema==civi-*-publish`).
-    * All drafts must pass `civi-*-draft` validation.
-    * Verify that the draft `id` does not conflict with a past publication. (Cross reference with `HEAD https://civicrm.org/advisory/{id}`. Do not cache.)
+* Only process drafts (`schema==civi-*-draft`). Skip previously published files (`schema==civi-*-publish`).
+* All drafts must pass `civi-*-draft` validation.
+* Verify that the draft `id` does not conflict with a past publication. (Cross reference with `HEAD https://civicrm.org/advisory/{id}` and follow up to 3 redirects. Check for HTTP 200, 403, or 404. Do not cache.)
 * If `--fix` is not specified, then prompt user (or fail for non-interactive usage).
 * If `--date` is unspecified, then use current date.
 * If we do not have a Gitlab API key, then delegate to `civiadvisory auth`.
@@ -102,10 +100,10 @@ General rules:
         * Ex: `--fix=6.22.3` becomes `>= 6.22.3`
         * Ex: `--fix=6.16.11+esr,6.20.5,6.21.1` becomes `~6.16.11+esr || ~6.20.5 || >= 6.21.1`
     * Fill-in `securityRisk` if missing or `*`. (Examine `securityAnalysis` and calculate risk level.)
-    * Fill-in `internal_references` (Gitlab-MR's and Gitlab-Issues).
-    * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue).
+    * Fill-in `internalReferences` (Gitlab-MR's and Gitlab-Issues).
+    * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue). Sort credits alphabetically.
 * Check that the updates pass validation.
-* Save the updated files after validation.
+* Save all updated files after all validations have passed.
 
 ## Command: `civiadvisory export`
 
@@ -125,6 +123,11 @@ General rules:
     | `{toPath}/index.json`               | General list of advisory IDs and full JSON.
     | `{toPath}/drupal.php`               | Executable script to import nodes on civicrm.org's Drupal. Similar to `examples/drupal/advisories.php`.
     | `{toPath}/extension-advisories.php` | PHP data-export. Similar to `examples/pingback/extension-advisories.php`. (NOTE: Update civicrm-pingback to accept new `startVersion` and `fixVersion` syntax.)
+
+Specific mapping notes:
+
+* Historically, `field_sa_affected_versions` and `field_sa_fixed_versions` were English style phrases (eg "CiviCRM v6.21.0 and later"). Going forward, these can pass-through composer-style expressions from `startVersion` and `fixVersion` (eg ">=6.21.0").
+* The exporter *may* strip HTML comments from Markdown blobs, if thhere is a simple+correct implementation.
 
 ## Command: `civiadvisory inspect`
 

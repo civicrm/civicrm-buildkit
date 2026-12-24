@@ -12,7 +12,7 @@ For example, an incomplete draft might look like:
 ```
 ---
 schema: civi-sa-draft
-id: CIVI-SA-2026-123
+id: CIVI-SA-2026-999-999
 title: SQLI in Widget
 startVersion: "~6.9.5 || >=7.1.0"
 ---
@@ -66,26 +66,15 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
 | `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`
 | `*`              | `vulnerabilities`        | `List[Enum]`    | Any of: "Access Bypass", "Arbitrary PHP Code Execution", "Cross Site Request Forgery", "Cross Site Scripting", "Information Disclosure", "Open Redirect", "Other", "SQL Injection"
-| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. (Currently, "drupal" guidelines derived from NISTIR 7864.) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
-| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", Highly Critical". (Drafts may set `*` to defer calculation.)
+| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. ("drupal" refers to [drupal.org guidelines derived from NISTIR 7864.](https://www.drupal.org/drupal-security-team/security-risk-levels-defined)) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
+| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", "Highly Critical". (Drafts may set `*` to defer calculation.)
 | `*`              | `title`                  | `Text`          | Brief title. See style-guide.
 | `*`              | `description`            | `Markdown`      | See style-guide.
 | `*`              | `solutions`              | `Markdown`      | See style-guide.
 | `*`              | `credits`                | `Markdown-List` | See style-guide.
 | `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
 | `*`              | `references`             | `List[Text]`    | (Optional) List of alternate identifiers that correspond to this advisory
-| `civi-*-publish` | `internal_references`    | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
+| `civi-*-publish` | `internalReferences`     | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
 | `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one line of development will have one constraint (eg `>=1.23`). Projects with multiple lines of development may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
 | `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one line of development will have one constraint (eg `>=1.34`). Projects with multiple lines of development may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
 | `civi-*-publish` | `publicationDate`        | `Text`          | Date in `YYYY-MM-DD` format.
-
-## Meta Discussion
-
-Undecided about whether schema IDs should be versioned. (`civi-contrib-draft` vs `civi-contrib-draft-v1`)
-
-Tempted to ignore certain fields for now, with an option to revisit them later:
-
-* `references`: It feels like we haven't used this as much in the past year. Maybe because AI-tooling has affected auditor ecosystem?
-* `internal_references`: Doing this during the draft stage would be sorta circular. (You don't know MR# until after you make the MR.)
-   At the publish stage, you could check the git-logs and extract that info. But then again, if you want to track-back from the advisory
-   to earlier records, you can do `git log THIS_ADVISORY.md` yourself.

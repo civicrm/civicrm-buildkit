@@ -7,6 +7,7 @@ Guidelines for writing code in this project:
     * Use `symfony/console` for command-setup and I/O.
     * Use `guzzlehttp/guzzle` for HTTP requests.
     * Use `composer/semver` to parse or evaluate version-expressions.
+    * TBD: Which (if any) libraries to assist with Markdown, YAML, front-matter
 * Class modeling
     * Common singletons should be accessible in a top-level facade-class. For example:
 
