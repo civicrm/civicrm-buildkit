@@ -15,9 +15,9 @@ As a security-analyst/developer, you prepare a draft advisory:
 # Create a new draft advisory
 $ civiadvisory draft
 Found info.xml for org.example.myextension.
-Advisory ID: CIVI-CONTRIB-YYYY-XXX-XXX
+Generated Advisory ID: CIVI-CONTRIB-YYYY-XXX-XXX
 ...(optional prompts)...
-Create .security/CIVI-CONTRIB-YYYY-XXX-XXX.md
+Write .security/CIVI-CONTRIB-YYYY-XXX-XXX.md
 ```
 
 If invoked interactively, the "(optional prompts)" will ask about a few fields (such as title and risk-assessment).

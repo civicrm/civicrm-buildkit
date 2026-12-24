@@ -1,37 +1,38 @@
 ## Command: `civiadvisory draft`
 
-Prepare a new draft advisory.
+Prepare a new draft advisory by running this command:
 
 ```bash
 civiadvisory draft
 ```
 
-The command will need some templates/conventions. To determine which conventions to use, examine the current project:
+To determine how to name your advisory (and what fields to include), the command will examine your `.git` project. It looks for a flag-file:
 
-* Find the root of the current git checkout. (Search PWD and its ancestors to see who has `.git/`.)
-* Look in that folder for common flag files:
+|  | Core Repo | Contributed Repo |
+| -- | -- | -- |
+| **Flag File** | `Civi.php` (`civicrm-core`), <br>`civicrm.config.php.drupal` (`civicrm-drupal`), <br/> `civicrm.config.php.backdrop` (`civicrm-backdrop`), <br/> `script.civicrm.php` (`civicrm-joomla`), <br/> `wp-cli/wp-cli-civicrm.php` (`civicrm-wordpress`), <br/> `VERSIONS.php` (`civicrm-packages`) | `info.xml` |
+| **Advisory Naming** | `CIVI-SA-YYYY-XXX-XXX` | `CIVI-CONTRIB-YYYY-XXX-XXX` |
+| **Advisory Schema** | `civi-sa-draft` | `civi-contrib-draft` |
 
-    | Flag File | Indicates | Naming Convention | Schema
-    | -- | -- | -- | -- |
-    | `info.xml` | Contributed extension | `CIVI-CONTRIB-YYYY-XXX-XXX` | `civi-contrib-draft`
-    | `Civi.php`, `civicrm.module`, `script.civicrm.php`, `wp-cli/wp-cli-civicrm.php`, `VERSIONS.php` | Core-affiliated repo | `CIVI-SA-YYYY-XXX-XXX` | `civi-sa-draft`
-    | _Otherwise_ | _Unknown_ | _Prompt user_ | _Prompt user_
-
-The command creates a Markdown file in `{$project}/.security/{$id}.md`. It provides a template based on the
-appropriate schema (`civi-sa-draft` or `civi-contrib-draft`).
-
-In preparing the template, some fields will be prepopulated or prompted interactively:
+The command generates an ID (based on the naming convention) and begins setting common fields:
 
 | Field | Action | Comment
 | -- | -- | --
-| `schema`      | Prepopulate | Based on project-identification (above).
-| `id`          | Prepopulate | Based on project-identification. Use prefix, year, and random letters.
-| `repo` (`civi-sa-draft`) | Prepopulate | Based on project-identification.
-| `extensionKey` (`civi-contrib-draft`) |  Prepopulate | Based on project-identification (info.xml).
-| `extensionTitle` (`civi-contrib-draft`) |  Prepopulate | Based on project-identification (info.xml).
-| `title` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME Title`.
-| `securityAnalysis` | Prompt or fallback | For interactive users, prompt for each structured criterion in [Drupal convention](https://classic.drupal.org/node/551958). Fallback to `AC:?/A:?/CI:?/II:?/E:?/TD:?`.
-| `credits` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME Reporter Name (Organization)`.
+| `schema`      | Prepopulate | Either `civi-sa-draft` or `civi-contrib-draft`
+| `id`          | Prepopulate | Combine prefix, year, and random letters.
+| `repo` <br/> (for `civi-sa-draft`) | Prepopulate | `civicrm-core`, `civicrm-packages`, or similar
+| `extensionKey` <br/> (for `civi-contrib-draft`) |  Prepopulate | Based on `info.xml`
+| `extensionTitle` <br/> (for `civi-contrib-draft`) |  Prepopulate | Based on `info.xml`
+| `credits` | Prompt or default | For interactive users, prompt for the _reporter_ credit.<br/> For scripts, default to `FIXME Reporter Name (Organization)`.
+| `vulnerabilities` | Prompt or default | For interactive users, select from valid categories.<br/> For scripts, default to `FIXME Vulnerability`.
+| `title` | Prompt or default | For interactive users, prompt.<br/> For scripts, default to `FIXME Title`.
+| `securityAnalysis` | Prompt or default | For interactive users, prompt for each structured criteria in [Drupal convention](https://classic.drupal.org/node/551958).<br/> For scripts, default to `AC:?/A:?/CI:?/II:?/E:?/TD:?`.
+| `securityRisk` | Prepopulate | Calculate based on `securityAnalysis`.<br/> If unavailable, default to `FIXME Risk`.
+
+The command finally creates a Markdown file (`{$project}/.security/{$id}.md`) with the appropriate fields.
+
+When you review the file, you will find some fields with `FIXME` placeholders and instructions. In particular, the `# Description` is open-ended,
+and it is easier to edit in your favorite text editor.
 
 ## Command: `civiadvisory validate`
 
@@ -50,8 +51,8 @@ General rules:
 By default, validation errors are printed as an ASCII table:
 
 ```
-| severity | file                              | line       | error
-| -------- | --------------------------------- | ---------- | -----------
+| severity | file                                   | line       | error
+| -------- | -------------------------------------- | ---------- | -----------
 | error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 10         | title-empty
 | error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 12         | startVersion-malformed
 | error    | .security/CIVI-CONTRIB-2026-456-DEF.md | 0          | document-parse
@@ -61,36 +62,35 @@ By default, validation errors are printed as an ASCII table:
 
 Here are some possible validation errors:
 
-* `document-parse`: Ensure that document is parseable. This would indicate major syntax error.
-* `document-roundtrip`: Ensure that document is re-saveable. (No different from original document, modulo trailing whitespace.)
-* `id-malformed`: Should be `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`.
-* `id-conflicted`: Ensure that `id` is unique. (No pre-existing published advisory.)
-    * Cross reference with `HEAD https://civicrm.org/advisory/{id}`.
-    * Disregard if `--overwrite` is specified.
-* `{field}-empty`: Ensure that required fields are set.
-* `{field}-malformed`: Ensure that enums and version-expressions are well-formed.
-* `{field}-fixme`: Check for common placeholders like "FIXME"
-* `securityAnalysis-drupal-malformed`: Ensure that the subfields are well-formed.
-
+| Error Code | Comments |
+| -- | -- |
+| `document-parse` | Ensure that document is parseable. This would indicate major syntax error.
+| `document-roundtrip` | Ensure that document is re-saveable. (No different from original document, modulo trailing whitespace.)
+| `id-malformed` | Should be `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`.
+| `id-conflicted` | Ensure that `id` is unique. (No pre-existing published advisory.) <br/><br/>Disregard if `--overwrite` is specified. <br/><br/> Cross reference with `HEAD https://civicrm.org/advisory/{id}`.
+| `{field}-empty` | Ensure that required fields are set.
+| `{field}-malformed` | Ensure that enums and version-expressions are well-formed.
+| `{field}-fixme` | Check for common placeholders like "FIXME"
+| `securityAnalysis-drupal-malformed` | Ensure that the subfields are well-formed.
 
 ## Command: `civiadvisory publish`
 
 Convert from draft format to final format.
 
 ```bash
-civiadvisory publish --fix=<VERSIONS...> [--date=<DATE>] [--overwrite] [FILES...]
+civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [--overwrite] [FILES...]
 ```
 
 General rules:
 
-* Must pass validation.
-* Must give at least one `--fix` version. (May give multiple as comma-separated list.)
-* If `--date` is unspecified, then use current date.
-* If `[FILES...]` is empty, then process all files in `.security/*.md`.
-* If we do not have a Gitlab API key, then delegate to `civiadvisory auth`.
+* If `[FILES...]` is empty, then use `glob(".security/*.md")`.
 * Skip previously published files (`schema==civi-*-publish`). Only process drafts (`schema==civi-*-draft`).
-* Collect history of Git, Gitlab-MR (discussion), and Gitlab-Issue (discussion)
-* Make the following alterations to the *.md file:
+* All drafts must pass `civi-*-draft` validation. (Delegate to `civiadvisory validate`. Pass-through `--overwrite` if appropriate.)
+* If `--fix` is not specified, then prompt user (or fail for non-interactive usage).
+* If `--date` is unspecified, then use current date.
+* If we do not have a Gitlab API key, then delegate to `civiadvisory auth`.
+* Collect history of Git, Gitlab-MR (discussion), and Gitlab-Issue (discussion). (*Abide caching conventions.*)
+* Prepare updated documents:
     * Change `schema` from `civi-*-draft` to `civi-*-publish`.
     * Insert the `publicationDate`.
     * Compute and insert the `fixVersion`. We will map the `--fix` arg to a Composer-style constraint.
@@ -101,6 +101,8 @@ General rules:
         * Ex: `--fix=6.16.11+esr,6.20.5,6.21.1` becomes `~6.16.11+esr || ~6.20.5 || >= 6.21.1`
     * Fill-in `internal_references` (Gitlab-MR's and Gitlab-Issues).
     * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue).
+* Check that the updates pass validation.
+* Save the updated files after validation.
 
 ## Command: `civiadvisory export`
 
@@ -116,7 +118,7 @@ General rules:
 * Create files based on these patterns:
 
     | File Pattern | Description
-    | -- | -- | --
+    | -- | --
     | `{toPath}/index.json`               | General list of advisory IDs and full JSON.
     | `{toPath}/drupal.php`               | Executable script to import nodes on civicrm.org's Drupal. Similar to `examples/drupal/advisories.php`.
     | `{toPath}/extension-advisories.php` | PHP data-export. Similar to `examples/pingback/extension-advisories.php`. (NOTE: Update civicrm-pingback to accept new `startVersion` and `fixVersion` syntax.)
