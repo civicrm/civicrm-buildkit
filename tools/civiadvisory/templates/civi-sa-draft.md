@@ -2,13 +2,12 @@
 schema: civi-sa-draft
 id: CIVI-SA-YYYY-XXX-XXX
 repo: FIXME
-subsystem: FIXME
 title: FIXME
-vulnerabilities: []
+vulnerabilities: ["FIXME"]
 startVersion: ">= FIXME"
 securityAnalysis: 
   drupal: "AC:?/A:?/CI:?/II:?/E:?/TD:?"
-
+securityRisk: *
 ---
 
 # Description

@@ -27,6 +27,6 @@ Guidelines for writing code in this project:
     * If `--latest` is specified on any command, then all cache-reads fail. Cache items should be refreshed.
 * [XDG Compliance](https://specifications.freedesktop.org/basedir/latest/)
     * If storing data (such as cache-files or credentials), follow XDG guidelines. Thus:
-    * Cache data: `${XDG_CACHE_HOME:-$HOME/.cache}/civiadvisory` (*on Windows, subsitute HOME<=>USERPROFILE*)
-    * Config data: `${XDG_CONFIG_HOME:-$HOME/.config}/civiadvisory` (*on Windows, subsitute HOME<=>USERPROFILE*)
+    * Cache data: `${XDG_CACHE_HOME:-$HOME/.cache}/civiadvisory` (*on Windows, substitute HOME<=>USERPROFILE*)
+    * Config data: `${XDG_CONFIG_HOME:-$HOME/.config}/civiadvisory` (*on Windows, substitute HOME<=>USERPROFILE*)
     * When auto-creating a folder, set permissions to `0700`.

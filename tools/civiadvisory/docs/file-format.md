@@ -65,10 +65,9 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | `civi-contrib-*` | `extensionKey`           | `Text`          | Copy from `info.xml`.
 | `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
 | `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`
-| `civi-sa-*`      | `subsystem`              | `Text`          | If the problem occurs within a distinct part of core, then identify it. Ex: "APIv4", "CiviEvent", "Form Builder", or "Search Kit"
 | `*`              | `vulnerabilities`        | `List[Enum]`    | Any of: "Access Bypass", "Arbitrary PHP Code Execution", "Cross Site Request Forgery", "Cross Site Scripting", "Information Disclosure", "Open Redirect", "Other", "SQL Injection"
 | `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. (Currently, "drupal" guidelines derived from NISTIR 7864.) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
-| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", Highly Critical"
+| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", Highly Critical". (Drafts may set `*` to defer calculation.)
 | `*`              | `title`                  | `Text`          | Brief title. See style-guide.
 | `*`              | `description`            | `Markdown`      | See style-guide.
 | `*`              | `solutions`              | `Markdown`      | See style-guide.

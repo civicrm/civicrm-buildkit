@@ -24,10 +24,10 @@ The command generates an ID (based on the naming convention) and begins setting 
 | `extensionKey` <br/> (for `civi-contrib-draft`) |  Prepopulate | Based on `info.xml`
 | `extensionTitle` <br/> (for `civi-contrib-draft`) |  Prepopulate | Based on `info.xml`
 | `credits` | Prompt or default | For interactive users, prompt for the _reporter_ credit.<br/> For scripts, default to `FIXME Reporter Name (Organization)`.
-| `vulnerabilities` | Prompt or default | For interactive users, select from valid categories.<br/> For scripts, default to `FIXME Vulnerability`.
-| `title` | Prompt or default | For interactive users, prompt.<br/> For scripts, default to `FIXME Title`.
+| `vulnerabilities` | Prompt or default | For interactive users, select from valid categories.<br/> For scripts, default to `["FIXME"]`.
+| `title` | Prompt or default | For interactive users, prompt.<br/> For scripts, default to `FIXME`.
 | `securityAnalysis` | Prompt or default | For interactive users, prompt for each structured criteria in [Drupal convention](https://classic.drupal.org/node/551958).<br/> For scripts, default to `AC:?/A:?/CI:?/II:?/E:?/TD:?`.
-| `securityRisk` | Prepopulate | Calculate based on `securityAnalysis`.<br/> If unavailable, default to `FIXME Risk`.
+| `securityRisk` | Prepopulate | Calculate based on `securityAnalysis`.<br/> If unavailable, default to `*`.
 
 The command finally creates a Markdown file (`{$project}/.security/{$id}.md`) with the appropriate fields.
 
@@ -72,6 +72,7 @@ Here are some possible validation errors:
 | `{field}-malformed` | Ensure that enums and version-expressions are well-formed.
 | `{field}-fixme` | Check for common placeholders like "FIXME"
 | `securityAnalysis-drupal-malformed` | Ensure that the subfields are well-formed.
+| `securityRisk-mismatched` | `securityRisk` must be either `*`, or it must agree with the `securityAnalysis` scoring.
 
 ## Command: `civiadvisory publish`
 
@@ -99,6 +100,7 @@ General rules:
         * Combine with logical `OR`.
         * Ex: `--fix=6.22.3` becomes `>= 6.22.3`
         * Ex: `--fix=6.16.11+esr,6.20.5,6.21.1` becomes `~6.16.11+esr || ~6.20.5 || >= 6.21.1`
+    * Fill-in `securityRisk` if missing or `*`. (Examine `securityAnalysis` and calculate risk level.)
     * Fill-in `internal_references` (Gitlab-MR's and Gitlab-Issues).
     * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue).
 * Check that the updates pass validation.
