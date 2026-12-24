@@ -66,15 +66,15 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
 | `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`
 | `*`              | `vulnerabilities`        | `List[Enum]`    | Any of: "Access Bypass", "Arbitrary PHP Code Execution", "Cross Site Request Forgery", "Cross Site Scripting", "Information Disclosure", "Open Redirect", "Other", "SQL Injection"
-| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. ("drupal" refers to [drupal.org guidelines derived from NISTIR 7864.](https://www.drupal.org/drupal-security-team/security-risk-levels-defined)) Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
+| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. ("drupal" refers to [drupal.org guidelines derived from NISTIR 7864.](https://www.drupal.org/drupal-security-team/security-risk-levels-defined)) <br/><br/> Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
 | `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", "Highly Critical". (Drafts may set `*` to defer calculation.)
-| `*`              | `title`                  | `Text`          | Brief title. See style-guide.
-| `*`              | `description`            | `Markdown`      | See style-guide.
-| `*`              | `solutions`              | `Markdown`      | See style-guide.
-| `*`              | `credits`                | `Markdown-List` | See style-guide.
+| `*`              | `title`                  | `Text`          | Brief title. See [style guide](style-guide.md).
+| `*`              | `description`            | `Markdown`      | See [style guide](style-guide.md).
+| `*`              | `solutions`              | `Markdown`      | See [style guide](style-guide.md).
+| `*`              | `credits`                | `Markdown-List` | See [style guide](style-guide.md).
 | `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
 | `*`              | `references`             | `List[Text]`    | (Optional) List of alternate identifiers that correspond to this advisory
 | `civi-*-publish` | `internalReferences`     | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
-| `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one line of development will have one constraint (eg `>=1.23`). Projects with multiple lines of development may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
-| `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one line of development will have one constraint (eg `>=1.34`). Projects with multiple lines of development may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
+| `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one active branch will have one start-point (eg `>=1.23`). Projects with multiple active branches may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
+| `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one active branch will have one fix-point (eg `>=1.34`). Projects with multiple active branches may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
 | `civi-*-publish` | `publicationDate`        | `Text`          | Date in `YYYY-MM-DD` format.

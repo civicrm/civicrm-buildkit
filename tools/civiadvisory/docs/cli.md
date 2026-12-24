@@ -3,7 +3,7 @@
 Prepare a new draft advisory by running this command:
 
 ```bash
-civiadvisory draft
+civiadvisory draft [-v]
 ```
 
 To determine how to name your advisory (and what fields to include), the command will examine your `.git` project. It looks for a flag-file:
@@ -39,7 +39,7 @@ and it is easier to edit in your favorite text editor.
 Validate that the files satisfy the expected schema.
 
 ```bash
-civiadvisory validate [--out=table,checkstyle-xml] [FILES...]
+civiadvisory validate [-v] [--out=table,json,checkstyle-xml] [FILES...]
 ```
 
 General rules:
@@ -57,8 +57,6 @@ By default, validation errors are printed as an ASCII table:
 | error    | .security/CIVI-CONTRIB-2026-456-DEF.md | 0          | document-parse
 ```
 
-> __FIXME__: Decide if we really care about Checkstyle XML. We might, and it's a well-known model that we  use elsewhere. So our internal validator should be consistent with it. But I don't know if we'll actually use it...
-
 Here are some possible validation errors:
 
 | Error Code | Comments |
@@ -72,12 +70,14 @@ Here are some possible validation errors:
 | `securityAnalysis-drupal-malformed` | Ensure that the subfields are well-formed.
 | `securityRisk-mismatched` | `securityRisk` must be either `*`, or it must agree with the `securityAnalysis` scoring.
 
+> __FIXME__: Decide if we really care about Checkstyle XML. We might, and it's a well-known model that we  use elsewhere. So our internal validator should be consistent with it. But I don't know if we'll actually use it...
+
 ## Command: `civiadvisory publish`
 
 Convert from draft format to final format.
 
 ```bash
-civiadvisory publish [--fix=<VERSION,VERSION...>] [--date=<DATE>] [-L|--latest] [FILES...]
+civiadvisory publish [-v] [--fix=<VERSION,VERSION...>] [--date=<DATE>] [-L|--latest] [FILES...]
 ```
 
 General rules:
@@ -110,7 +110,7 @@ General rules:
 Convert from published artifacts to other formats.
 
 ```bash
-civiadvisory export --to=<PATH> [FILES...]
+civiadvisory export [-v] --to=<PATH> [FILES...]
 ```
 
 General rules:
@@ -134,7 +134,7 @@ Specific mapping notes:
 Parse the Markdown document and print the internal array/JSON variant.
 
 ```bash
-civiadvisory inspect <FILE>
+civiadvisory inspect [-v] <FILE>
 ```
 
 ## Command: `civiadvisory auth`
@@ -145,7 +145,7 @@ discussions in `https://lab.civicrm.org`. This requires an API key.
 Use this command to setup the API key:
 
 ```bash
-civiadvisory auth
+civiadvisory auth [-v]
 ```
 
 The command should provide link/guidance for getting a key on `https://lab.civicrm.org` (*Gitlab*).
