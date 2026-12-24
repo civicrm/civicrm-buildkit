@@ -34,7 +34,7 @@ it will need to pass validation. You can run the validator locally:
 
 ```bash
 # Check if advisories are well-formed (all advisories, or specific ones)
-$ civiadvisory validate .security/CIVI-SA-XXX-XXX.md
+$ civiadvisory validate .security/CIVI-SA-YYYY-XXX-XXX.md
 ```
 
 ## Usage: Publisher
@@ -47,7 +47,7 @@ $ civiadvisory validate
 
 # Finalize all drafts, filling in details about the actual versions+dates
 $ civiadvisory publish --fix=1.10.2,1.11.0
-Updated .security/CIVI-CONTRIB-XXX-XXX.md
+Updated .security/CIVI-CONTRIB-YYYY-XXX-XXX.md
 
 # Export to other formats
 $ civiadvisory export --to=/tmp/export
@@ -59,7 +59,7 @@ As a tool-developer working on `civiadvisory`, you may wish to inspect its opera
 
 ```bash
 # Print the internal array/JSON representation of the Markdown document
-$ civiadvisory inspect .security/CIVI-SA-XXX-XXX.md | json_pp
+$ civiadvisory inspect .security/CIVI-SA-YYYY-XXX-XXX.md
 {
   "schema": "civi-contrib-draft",
   "id": "CIVI-CONTRIB-YYYY-XXX-XXX",
@@ -72,3 +72,4 @@ $ civiadvisory inspect .security/CIVI-SA-XXX-XXX.md | json_pp
 
 * [cli.md](docs/cli.md): Describe CLI interface in more detail
 * [file-format.md](docs/file-format.md): Describe file-format and fields
+* [code-style.md](docs/code-style.md): Guidelines for `civiadvisory` code

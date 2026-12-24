@@ -1,24 +1,26 @@
-## Subcommand: Draft
+## Command: `civiadvisory draft`
 
-Prepare a new, draft advisory. Assign random ID and put the advisory in `.security/`
+Prepare a new draft advisory.
 
 ```bash
 civiadvisory draft
 ```
 
-Before creating an advisory, we determine what kind of project we are in:
+The command will need some templates/conventions. To determine which conventions to use, examine the current project:
 
-* Check the current directory (or ancestors) for root of current git checkout. (Look for `.git/` folder).
+* Find the root of the current git checkout. (Search PWD and its ancestors to see who has `.git/`.)
 * Look in that folder for common flag files:
 
-    | Flag File | Indicates | Naming Convention
-    | -- | -- | -- |
-    | `info.xml` | Contributed extension | `CIVI-CONTRIB-YYYY-XXX-XXX` (`civi-contrib-draft`) |
-    | `Civi.php`, `civicrm.module`, `script.civicrm.php`, `wp-cli/wp-cli-civicrm.php`, `VERSIONS.php` | Core | `CIVI-SA-YYYY-XXX-XXX` (`civi-sa-draft`)
-    | _Otherwise_ | _Unknown_ | _Prompt user_
+    | Flag File | Indicates | Naming Convention | Schema
+    | -- | -- | -- | -- |
+    | `info.xml` | Contributed extension | `CIVI-CONTRIB-YYYY-XXX-XXX` | `civi-contrib-draft`
+    | `Civi.php`, `civicrm.module`, `script.civicrm.php`, `wp-cli/wp-cli-civicrm.php`, `VERSIONS.php` | Core-affiliated repo | `CIVI-SA-YYYY-XXX-XXX` | `civi-sa-draft`
+    | _Otherwise_ | _Unknown_ | _Prompt user_ | _Prompt user_
 
-The command creates a Markdown template based on the corresponding schema (`civi-sa-draft` or `civi-contrib-draft`).
-It will begin filling in some basic parts of the template:
+The command creates a Markdown file in `{$project}/.security/{$id}.md`. It provides a template based on the
+appropriate schema (`civi-sa-draft` or `civi-contrib-draft`).
+
+In preparing the template, some fields will be prepopulated or prompted interactively:
 
 | Field | Action | Comment
 | -- | -- | --
@@ -27,11 +29,11 @@ It will begin filling in some basic parts of the template:
 | `repo` (`civi-sa-draft`) | Prepopulate | Based on project-identification.
 | `extensionKey` (`civi-contrib-draft`) |  Prepopulate | Based on project-identification (info.xml).
 | `extensionTitle` (`civi-contrib-draft`) |  Prepopulate | Based on project-identification (info.xml).
-| `title` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME-Title`.
+| `title` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME Title`.
 | `securityAnalysis` | Prompt or fallback | For interactive users, prompt for each structured criterion in [Drupal convention](https://classic.drupal.org/node/551958). Fallback to `AC:?/A:?/CI:?/II:?/E:?/TD:?`.
-| `credits` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME-Reporter`.
+| `credits` | Prompt or fallback | For interactive users, prompt. Fallback to `FIXME Reporter Name (Organization)`.
 
-## Subcommand: Validate
+## Command: `civiadvisory validate`
 
 Validate that the files satisfy the expected schema.
 
@@ -67,9 +69,11 @@ Here are some possible validation errors:
     * Disregard if `--overwrite` is specified.
 * `{field}-empty`: Ensure that required fields are set.
 * `{field}-malformed`: Ensure that enums and version-expressions are well-formed.
+* `{field}-fixme`: Check for common placeholders like "FIXME"
 * `securityAnalysis-drupal-malformed`: Ensure that the subfields are well-formed.
 
-## Subcommand: Publish
+
+## Command: `civiadvisory publish`
 
 Convert from draft format to final format.
 
@@ -83,6 +87,7 @@ General rules:
 * Must give at least one `--fix` version. (May give multiple as comma-separated list.)
 * If `--date` is unspecified, then use current date.
 * If `[FILES...]` is empty, then process all files in `.security/*.md`.
+* If we do not have a Gitlab API key, then delegate to `civiadvisory auth`.
 * Skip previously published files (`schema==civi-*-publish`). Only process drafts (`schema==civi-*-draft`).
 * Collect history of Git, Gitlab-MR (discussion), and Gitlab-Issue (discussion)
 * Make the following alterations to the *.md file:
@@ -97,7 +102,7 @@ General rules:
     * Fill-in `internal_references` (Gitlab-MR's and Gitlab-Issues).
     * Merge-in additional `credits` (based on Git, Gitlab-MR, Gitlab-Issue).
 
-## Subcommand: Export
+## Command: `civiadvisory export`
 
 Convert from published artifacts to other formats.
 
@@ -116,10 +121,23 @@ General rules:
     | `{toPath}/drupal.php`               | Executable script to import nodes on civicrm.org's Drupal. Similar to `examples/drupal/advisories.php`.
     | `{toPath}/extension-advisories.php` | PHP data-export. Similar to `examples/pingback/extension-advisories.php`. (NOTE: Update civicrm-pingback to accept new `startVersion` and `fixVersion` syntax.)
 
-## Subcommand: Inspect
+## Command: `civiadvisory inspect`
 
 Parse the Markdown document and print the internal array/JSON variant.
 
 ```bash
 civiadvisory inspect <FILE>
 ```
+
+## Command: `civiadvisory auth`
+
+Some subcommands require authenticating to a remote API. In particular, `civiadvisory publish` scans the security
+discussions in `https://lab.civicrm.org`. This requires an API key.
+
+Use this command to setup the API key:
+
+```bash
+civiadvisory auth
+```
+
+The command should provide link/guidance for getting a key on `https://lab.civicrm.org` (*Gitlab*).
