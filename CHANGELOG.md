@@ -11,6 +11,7 @@ this changelog.
 * `npm`: No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
 * __Nix__: Drop `php74`
 * __Nix__: Drop old PECLs (timecop, xdebug <3.4, runkit7_{3,2,1})
+* __Nix__: Only get Chromium from nixpkgs when running on CI server
 
 ### v26.03.0 => v26.11.0
 
