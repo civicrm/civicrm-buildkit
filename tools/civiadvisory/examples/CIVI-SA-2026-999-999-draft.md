@@ -1,16 +1,13 @@
 ---
-schema: civi-sa-publish
+schema: civi-sa-draft
 id: CIVI-SA-2026-999-999
 repo: civicrm-core
 title: SMS - Local File Inclusion
 vulnerabilities: ["Arbitrary PHP Code Execution"]
-startVersion: ">= 6.12.0"
-fixVersion: "~6.16.11+esr || ~6.20.5 || >= 6.21.1"
-publicationDate: 2026-12-02
+startVersion: ">= 6.12.alpha1"
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
-references: ["CIVI-SA-2026-93"]
 ---
 
 # Description
@@ -28,13 +25,4 @@ If you cannot upgrade, and if you do not use CiviSMS, then you may apply ONE of 
 
 # Credits
 
-(_Alphabetically_)
-
-* Benjamin W
-* Coleman Watts (CiviCRM)
 * David Hayes (Blackbrick Software)
-* Kevin Cristiano (Tadpole Collective)
-* Luke Stewart (Fuzion)
-* Patrick Figel (Greenpeace Central and Eastern Europe)
-* Seamus Lee (JMA Consulting)
-* Tim Otten (CiviCRM)

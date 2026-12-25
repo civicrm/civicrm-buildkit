@@ -7,6 +7,15 @@
 
 # civiadvisory
 
+To publish a security advisory on `civicrm.org`, developers should provide a draft in Markdown. The Markdown file must follow some conventions. This
+ensures that the data will flow smoothly to the main web-site, the in-app alerts, etc.
+
+The tool `civiadvisory` helps you follow the conventions. It will ask a few basic questions, output a template, and validate (_lint_) the result.
+
+When the advisory is published, some additional fields will be merged-in.
+
+As an example, consider the hypothetical `CIVI-SA-2026-999-999`, which starts as a [draft](examples/CIVI-SA-2026-999-999-draft.md) and is then [published](examples/CIVI-SA-2026-999-999-publish.md).
+
 ## Usage: Security Analyst/Developer
 
 As a security-analyst/developer, you prepare a draft advisory:
