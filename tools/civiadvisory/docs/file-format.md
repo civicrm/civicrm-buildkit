@@ -1,0 +1,80 @@
+# File Format
+
+## General Shape
+
+Advisories are stored and processed as Markdown files. These are not free-form Markdown. They follow particular conventions.
+
+* YAML front-matter is used for tracking short fields (like `id` and `title`) as well highly-structured expressions (like version-lists or version-constraints).
+* Longer sections of text (such as `description`, `solutions`, and `credits`) are identified with Markdown headings.
+
+For example, an incomplete draft might look like:
+
+```
+---
+schema: civi-sa-draft
+id: CIVI-SA-2026-999-999
+title: SQLI in Widget
+startVersion: "~6.9.5 || >=7.1.0"
+---
+# Description
+
+The `Widget` is vulnerable to SQL injection. Exploiting this requires access to the widget administration screens (`civicrm/admin/widget`).
+
+The problem was introduced by updates in v6.9.5 and v7.1.0. <!-- Question to self: Are we sure this vulnerability was introduced in both? -->
+
+# Solutions
+
+Any ONE of the following:
+
+* Upgrade to fixed version
+* Temporarily revoke permission `edit widgets` for non-admins
+* Temporarily block access to `civicrm/admin/widget` route
+```
+
+By parsing the front-matter and splitting the headings, you can produce a tree (similar to JSON or PHP arrays). This is is the internal, logical
+model of a document.
+
+```json
+{
+  "schema": "civi-sa-draft",
+  "id": "CIVI-SA-2026-123",
+  "title": "SQLI in Widget",
+  "description": "The `widget` is vulnerable... was introduced in both? -->\n",
+  "solutions": "Any ONE of the following\n\n...to `civicrm/admin/widget` route\n"
+}
+```
+
+## Schema ID
+
+We track advisories for different kinds of projects (e.g. CiviCRM core vs contributed-extensions), and we revise the data as
+the security issue progresses (e.g. draft advisory and published advisory).
+
+Each situation calls for a different mix of fields. The schema is identified by a string:
+
+* `civi-contrib-draft`
+* `civi-contrib-publish`
+* `civi-sa-draft`
+* `civi-sa-publish`
+
+## Fields
+
+| Schema           | Field                    | Type          |  Description |
+| ---------------- | ------------------------ | ------------- |-----------------------
+| `*`              | `schema`                 | `Text`          | Identify the schema of the document
+| `*`              | `id`                     | `Text`          | String like `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`. YYYY must be 2026 or greater. Each `X` is one of: `23456789CFGHJMPQRVWX`. Old-style identifiers (CIVI-SA-YYYY-NN, CIVI-CONTRIB-YYYY-NN) will not be used anymore.
+| `civi-contrib-*` | `extensionKey`           | `Text`          | Copy from `info.xml`.
+| `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
+| `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`
+| `*`              | `vulnerabilities`        | `List[Enum]`    | Any of: "Access Bypass", "Arbitrary PHP Code Execution", "Cross Site Request Forgery", "Cross Site Scripting", "Information Disclosure", "Open Redirect", "Other", "SQL Injection"
+| `*`              | `securityAnalysis`       | `Object`        | Structured break-down of the severity of security problem. Key indicates the type of analysis. ("drupal" refers to [drupal.org guidelines derived from NISTIR 7864.](https://www.drupal.org/drupal-security-team/security-risk-levels-defined)) <br/><br/> Ex: `{drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"}`
+| `*`              | `securityRisk`           | `Enum`          | Computed from `securityAnalysis`. One of: "Not Critical", "Less Critical", "Moderately Critical", "Critical", "Highly Critical". (Drafts may set `*` to defer calculation.)
+| `*`              | `title`                  | `Text`          | Brief title. See [style guide](style-guide.md).
+| `*`              | `description`            | `Markdown`      | See [style guide](style-guide.md).
+| `*`              | `solutions`              | `Markdown`      | See [style guide](style-guide.md).
+| `*`              | `credits`                | `Markdown-List` | See [style guide](style-guide.md).
+| `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
+| `*`              | `references`             | `List[Text]`    | (Optional) List of alternate identifiers that correspond to this advisory
+| `civi-*-publish` | `internalReferences`     | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
+| `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one active branch will have one start-point (eg `>=1.23`). Projects with multiple active branches may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
+| `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one active branch will have one fix-point (eg `>=1.34`). Projects with multiple active branches may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
+| `civi-*-publish` | `publicationDate`        | `Text`          | Date in `YYYY-MM-DD` format.

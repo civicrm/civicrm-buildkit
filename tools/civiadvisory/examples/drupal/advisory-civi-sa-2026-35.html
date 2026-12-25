@@ -1,0 +1,117 @@
+<div role="main" class="main-container  js-quickedit-main-content">
+                      <div class="container" role="heading">
+            <div class="region region-header">
+        <ol class="breadcrumb">
+          <li>
+                  <a href="/">Home</a>
+              </li>
+          <li>
+                  <a href="/advisory">Security Advisories</a>
+              </li>
+      </ol>
+
+    <h1 class="page-header">
+<span>CIVI-SA-2026-35: Permission Bypass in APIv4</span>
+</h1>
+
+
+  </div>
+
+        </div>
+          
+    
+    <div class="container civi8-column-wrapper">
+            
+                  <section>
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback="" class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                          <a id="main-content"></a>
+            <div class="region region-content">
+      <article data-history-node-id="15375" class="contextual-region advisory is-promoted full clearfix">
+
+  
+    <div data-contextual-id="node:node=15375:changed=1786000589&amp;langcode=en" data-contextual-token="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" data-drupal-ajax-container="" data-once="contextual-render" class="contextual"><button class="trigger focusable visually-hidden" type="button" aria-pressed="false">Open  configuration options</button><ul class="contextual-links links" hidden=""><li class="entitynodeedit-form"><a href="/node/15375/edit?destination=/node/15375">Edit</a></li><li class="quick-node-clonenodequick-clone"><a href="/clone/15375/quick_clone?destination=/node/15375">Clone</a></li><li class="entitynodedelete-form"><a href="/node/15375/delete?destination=/node/15375">Delete</a></li></ul></div>
+
+  
+  
+  
+  
+        <div class="content">
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p>Any user (including an anonymous user) can bypass APIv4 permission checks with a specially crafted REST call.</p>
+<p>The vulnerability arises from a discrepancy in how capitalization is handled by JSON, PHP arrays, and PHP methods.</p>
+</div>
+      
+  <div class="field field--name-field-sa-risk field--type-list-string field--label-above">
+    <div class="field--label">Security Risk</div>
+              <div class="field--item">Highly Critical</div>
+          </div>
+
+  <div class="field field--name-field-sa-vulnerability field--type-list-string field--label-above">
+    <div class="field--label">Vulnerability</div>
+          <div class="field--items">
+              <div class="field--item">Access Bypass</div>
+              </div>
+      </div>
+
+  <div class="field field--name-field-sa-affected-versions field--type-text-long field--label-above">
+    <div class="field--label">Affected Versions</div>
+              <div class="field--item"><p>CiviCRM v6.16.3 and earlier</p></div>
+          </div>
+
+  <div class="field field--name-field-sa-fixed-versions field--type-text-long field--label-above">
+    <div class="field--label">Fixed Versions</div>
+              <div class="field--item"><p>CiviCRM v6.17.0, v6.16.4, v6.10.9(ESR), and later</p></div>
+          </div>
+
+  <div class="field field--name-field-sa-pub-date field--type-datetime field--label-above">
+    <div class="field--label">Publication Date</div>
+              <div class="field--item"><time datetime="2026-08-05T12:00:00Z">2026-08-05</time>
+</div>
+          </div>
+
+  <div class="field field--name-field-sa-solution field--type-text-long field--label-above">
+    <div class="field--label">Solutions</div>
+              <div class="field--item"><p>Any ONE of the following will mitigate the vulnerability:</p>
+<ul>
+<li>Upgrade to a fixed version of CiviCRM, or...</li>
+<li>Install <a href="https://lab.civicrm.org/extensions/hotfix_camelattack">the extension "Hotfix: Camel Attack"</a> via web UI or CLI, or...</li>
+<li>Apply <a href="https://gist.github.com/seamuslee001/0ab7d281f2ed53d11fd4cb695cbf2fb2">this patch</a></li>
+</ul></div>
+          </div>
+
+  <div class="field field--name-field-sa-credits field--type-text-long field--label-above">
+    <div class="field--label">Credits</div>
+              <div class="field--item"><p>Joseph LeDuc, Jamie McClelland of Progressive Technology Project, Coleman Watts and Tim Otten of CiviCRM Core Team, Seamus Lee of JMA Consulting</p></div>
+          </div>
+
+  <div class="field field--name-field-internal-references field--type-text-long field--label-above">
+    <div class="field--label">Internal References</div>
+              <div class="field--item"><ul>
+<li><code>security/core!286</code></li>
+</ul></div>
+          </div>
+<section class="civi8-comment-section">
+  
+  
+
+  
+</section>
+
+    </div>
+  
+</article>
+
+
+  </div>
+
+              </section>
+
+                </div>
+  </div>
