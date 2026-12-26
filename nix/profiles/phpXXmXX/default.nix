@@ -9,22 +9,26 @@
 let
     dists = import ../../pins;
     stdenv = dists.default.stdenv;
-    isApple = stdenv.isDarwin;
+    isLinux = stdenv.isLinux;
+    isRunner = builtins.pathExists /etc/bknix-ci/is-runner;
 
     isValidPackage = pkg: (builtins.tryEval pkg).success && pkg != null && pkg.type == "derivation";
 
 in if (isValidPackage php) && (isValidPackage dbms)
-  then (import ../base/default.nix) ++ (import ../mgmt/default.nix) ++ [
-
-    php
-    dists.bkit.nodejs_22
-    dists.default.apacheHttpd
-    dists.default.mailhog
-    dists.default.memcached
-    dbms
-    dists.default.redis
-    dists.bkit.transifexClient
-
-  ] ++ (if isApple then [] else [dists.default.chromium dists.default.wkhtmltopdf])
+  then
+    (import ../base/default.nix)
+    ++ (import ../mgmt/default.nix)
+    ++ [
+      php
+      dists.bkit.nodejs_22
+      dists.default.apacheHttpd
+      dists.default.mailhog
+      dists.default.memcached
+      dbms
+      dists.default.redis
+      dists.bkit.transifexClient
+    ]
+    ++ (if isLinux then [dists.default.wkhtmltopdf] else [])
+    ++ (if isRunner then [dists.default.chromium] else [])
 
   else throw "Unsupported: Some dependencies for this combination of PHP/MySQL are not available in this environment."
