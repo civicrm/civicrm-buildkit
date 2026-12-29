@@ -4,6 +4,7 @@
 >
 > 1. Generate code from the specs. Pass-through the specs/docs.
 > 2. Update `civicrm-pingback` to use new format of `startVersion`/`fixVersion`.
+> 3. Update `lab.c.o/security/` to call linter. Security MRs should include  well-formed advisory.
 
 # civiadvisory
 
