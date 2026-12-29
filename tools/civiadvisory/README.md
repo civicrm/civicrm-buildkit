@@ -14,7 +14,7 @@ The tool `civiadvisory` helps you follow the conventions. It will ask a few basi
 
 When the advisory is published, some additional fields will be merged-in.
 
-For examples, consider the hypothetical advisories:
+For example, consider the hypothetical advisories:
 
 * `CIVI-SA-2027-999-999` ([draft](examples/CIVI-SA-2027-999-999-draft.md) or [published](examples/CIVI-SA-2027-999-999-publish.md))
 * `CIVI-CONTRIB-2027-999-999` ([draft](examples/CIVI-CONTRIB-2027-999-999-draft.md) or [published](examples/CIVI-CONTRIB-2027-999-999-publish.md))
@@ -45,8 +45,8 @@ This is a draft, so you don't need to write everything all-at-once. However, bef
 it will need to pass validation. You can run the validator locally:
 
 ```bash
-# Check if advisories are well-formed (all advisories, or specific ones)
-$ civiadvisory validate .security/CIVI-SA-YYYY-XXX-XXX.md
+# Check if advisories are well-formed
+$ civiadvisory validate
 ```
 
 ## Usage: Publisher
