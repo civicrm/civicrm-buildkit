@@ -1,12 +1,12 @@
 ---
 schema: civi-sa-publish
-id: CIVI-SA-2026-999-999
+id: CIVI-SA-2027-999-999
 repo: civicrm-core
 title: SMS - Local File Inclusion
 vulnerabilities: ["Arbitrary PHP Code Execution"]
 startVersion: ">= 6.12.alpha1"
 fixVersion: "~6.16.11+esr || ~6.20.5 || >= 6.21.1"
-publicationDate: 2026-12-02
+publicationDate: 2027-01-02
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"

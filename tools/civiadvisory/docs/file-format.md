@@ -12,7 +12,7 @@ For example, an incomplete draft might look like:
 ```
 ---
 schema: civi-sa-draft
-id: CIVI-SA-2026-999-999
+id: CIVI-SA-2027-999-999
 title: SQLI in Widget
 startVersion: "~6.9.5 || >=7.1.0"
 ---
@@ -37,7 +37,7 @@ model of a document.
 ```json
 {
   "schema": "civi-sa-draft",
-  "id": "CIVI-SA-2026-123",
+  "id": "CIVI-SA-2027-123",
   "title": "SQLI in Widget",
   "description": "The `widget` is vulnerable... was introduced in both? -->\n",
   "solutions": "Any ONE of the following\n\n...to `civicrm/admin/widget` route\n"
@@ -61,7 +61,7 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | Schema           | Field                    | Type          |  Description |
 | ---------------- | ------------------------ | ------------- |-----------------------
 | `*`              | `schema`                 | `Text`          | Identify the schema of the document
-| `*`              | `id`                     | `Text`          | String like `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`. YYYY must be 2026 or greater. Each `X` is one of: `23456789CFGHJMPQRVWX`. Old-style identifiers (CIVI-SA-YYYY-NN, CIVI-CONTRIB-YYYY-NN) will not be used anymore.
+| `*`              | `id`                     | `Text`          | String like `CIVI-SA-YYYY-XXX-XXX` or `CIVI-CONTRIB-YYYY-XXX-XXX`. YYYY must be 2027 or greater. Each `X` is one of: `23456789CFGHJMPQRVWX`. Old-style identifiers (CIVI-SA-YYYY-NN, CIVI-CONTRIB-YYYY-NN) will not be used anymore.
 | `civi-contrib-*` | `extensionKey`           | `Text`          | Copy from `info.xml`.
 | `civi-contrib-*` | `extensionTitle`         | `Text`          | Copy from `info.xml`.
 | `civi-sa-*`      | `repo`                   | `Enum`          | One of: `civicrm-core`, `civicrm-packages`, `civicrm-backdrop`, `civicrm-drupal`, `civicrm-drupal-8`, `civicrm-joomla`, `civicrm-wordpress`

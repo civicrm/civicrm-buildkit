@@ -52,9 +52,9 @@ By default, validation errors are printed as an ASCII table:
 ```
 | severity | file                                   | line       | error
 | -------- | -------------------------------------- | ---------- | -----------
-| error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 10         | title-empty
-| error    | .security/CIVI-CONTRIB-2026-ABC-123.md | 12         | startVersion-malformed
-| error    | .security/CIVI-CONTRIB-2026-456-DEF.md | 0          | document-parse
+| error    | .security/CIVI-CONTRIB-2027-ABC-123.md | 10         | title-empty
+| error    | .security/CIVI-CONTRIB-2027-ABC-123.md | 12         | startVersion-malformed
+| error    | .security/CIVI-CONTRIB-2027-456-DEF.md | 0          | document-parse
 ```
 
 Here are some possible validation errors:

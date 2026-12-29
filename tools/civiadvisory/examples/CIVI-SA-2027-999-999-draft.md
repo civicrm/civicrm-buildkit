@@ -1,6 +1,6 @@
 ---
 schema: civi-sa-draft
-id: CIVI-SA-2026-999-999
+id: CIVI-SA-2027-999-999
 repo: civicrm-core
 title: SMS - Local File Inclusion
 vulnerabilities: ["Arbitrary PHP Code Execution"]

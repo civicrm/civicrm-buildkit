@@ -1,13 +1,11 @@
 ---
-schema: civi-contrib-publish
-id: CIVI-CONTRIB-2026-999-999
+schema: civi-contrib-draft
+id: CIVI-CONTRIB-2027-999-999
 extensionKey: org.example.widget
 extensionTitle: Example Widget
 title: Widget - SQL Injection
 vulnerabilities: ["SQL Injection"]
 startVersion: ">= 1.2.0"
-fixVersion: "~1.4.8 || >= 1.5.3"
-publicationDate: 2026-12-02
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
@@ -29,7 +27,4 @@ If you cannot upgrade, you may apply ONE of these mitigations:
 
 # Credits
 
-(_Alphabetically_)
-
-* Bilbo Baggins (Ring LLC)
 * Mairon Aule (Tower Insights)
