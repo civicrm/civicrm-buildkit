@@ -14,7 +14,10 @@ The tool `civiadvisory` helps you follow the conventions. It will ask a few basi
 
 When the advisory is published, some additional fields will be merged-in.
 
-As an example, consider the hypothetical `CIVI-SA-2026-999-999`, which starts as a [draft](examples/CIVI-SA-2026-999-999-draft.md) and is then [published](examples/CIVI-SA-2026-999-999-publish.md).
+For examples, consider the hypothetical advisories:
+
+* `CIVI-SA-2026-999-999` ([draft](examples/CIVI-SA-2026-999-999-draft.md) or [published](examples/CIVI-SA-2026-999-999-publish.md))
+* `CIVI-CONTRIB-2026-999-999` ([draft](examples/CIVI-CONTRIB-2026-999-999-draft.md) or [published](examples/CIVI-CONTRIB-2026-999-999-publish.md))
 
 ## Usage: Security Analyst/Developer
 
