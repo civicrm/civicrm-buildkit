@@ -166,7 +166,7 @@ function feed_extdir() {
 }
 
 /**
- * Get the list of unsupported extensions from civicrm.org.
+ * Get the unsupported extensions from civicrm.org, keyed by full extension key.
  */
 function feed_extdir_unsupported(): array {
   $url = 'https://civicrm.org/extension-git-json/unsupported';
@@ -179,7 +179,30 @@ function feed_extdir_unsupported(): array {
     return [];
   }
 
-  return array_column($repos, 'key', 'key');
+  $repos = array_filter($repos, fn($repo) => !empty($repo['key']));
+  $repos = array_column($repos, NULL, 'key');
+  return feed_normalize($repos);
+}
+
+/**
+ * Fetch an extension's full key from a remote info.xml URL.
+ */
+function fetch_info_xml_key(string $url): ?string {
+  $context = stream_context_create([
+    'http' => [
+      'timeout' => 10,
+      'user_agent' => 'civicrm-buildkit-fetch-universe',
+    ],
+  ]);
+  $raw = @file_get_contents($url, FALSE, $context);
+  if ($raw === FALSE) {
+    return NULL;
+  }
+  $xml = @simplexml_load_string($raw);
+  if ($xml && isset($xml['key'])) {
+    return (string) $xml['key'];
+  }
+  return NULL;
 }
 
 /**
@@ -208,8 +231,14 @@ function feed_labdir() {
       // Does this look cloneable?
       if (!$project['empty_repo'] && $project['repository_access_level'] !== 'disabled') {
         $name = basename($project['path_with_namespace']);
+        $defaultBranch = $project['default_branch'] ?? 'master';
         $labdir[$name] = [
           'git_url' => $project['http_url_to_repo'],
+          'info_xml_url' => sprintf(
+            'https://lab.civicrm.org/api/v4/projects/%s/repository/files/info.xml/raw?ref=%s',
+            rawurlencode($project['path_with_namespace']),
+            rawurlencode($defaultBranch)
+          ),
         ];
       }
     }
@@ -275,19 +304,34 @@ function feed_normalize($feed, $defaults = []) {
  * given to the first instance.
  *
  * @param array $feeds
- * @param array $blockedKeys  Set of extension keys to exclude.
+ * @param array $blocked  Unsupported extension records keyed by full key.
  * @return array
  */
-function feed_merge($feeds, $blockedKeys = []) {
+function feed_merge($feeds, $blocked = []) {
+  $blockedKeys = [];
+  $blockedUrls = [];
+  $blockedShortKeys = [];
+  foreach ($blocked as $bKey => $bRepo) {
+    $blockedKeys[$bKey] = TRUE;
+    $blockedShortKeys[ltrim(strrchr(".$bKey", '.'), '.')] = TRUE;
+    if (is_array($bRepo) && !empty($bRepo['git_url'])) {
+      $blockedUrls[$bRepo['git_url']] = TRUE;
+    }
+  }
+
   $all = [];
   $srcIds = []; /* Flag git URLs/branches that have been visited already. */
   foreach ($feeds as $feed) {
     foreach ($feed as $key => $repo) {
       $srcId = ($repo['git_url'] ?? '') . ($repo['svn_url'] ?? '') . '#' . ($repo['git_branch'] ?? 'DEFAULT');
 
-      // Exclude Unsupported extensions.
+      // Exclude Unsupported extensions by full key or normalized git URL.
       if (isset($blockedKeys[$key])) {
         errprintf("skip unsupported extension (%s) from (%s)\n", $key, $srcId);
+        continue;
+      }
+      if (!empty($repo['git_url']) && isset($blockedUrls[$repo['git_url']])) {
+        errprintf("skip unsupported extension URL (%s) from (%s)\n", $key, $srcId);
         continue;
       }
 
@@ -301,6 +345,16 @@ function feed_merge($feeds, $blockedKeys = []) {
       if (isset($srcIds[$srcId])) {
         errprintf("skip duplicate src (%s) from (%s)\n", $key, $srcId);
         continue;
+      }
+
+      // Lab repos are keyed by basename rather than full extension key; check
+      // info.xml only when the basename collides with an unsupported short key.
+      if (!str_contains($key, '.') && !empty($repo['info_xml_url']) && isset($blockedShortKeys[$shortKey])) {
+        $infoKey = fetch_info_xml_key($repo['info_xml_url']);
+        if ($infoKey !== NULL && isset($blockedKeys[$infoKey])) {
+          errprintf("skip unsupported extension (%s -> %s) from (%s)\n", $key, $infoKey, $srcId);
+          continue;
+        }
       }
 
       $all[$shortKey] = $repo;
