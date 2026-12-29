@@ -8,6 +8,7 @@ startVersion: ">= 6.12.alpha1"
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
+references: ["CWE-98"]
 ---
 
 # Description

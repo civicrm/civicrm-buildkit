@@ -11,7 +11,7 @@ publicationDate: 2027-01-02
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
-references: []
+references: ["CWE-89"]
 ---
 
 # Description

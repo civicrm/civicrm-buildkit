@@ -9,7 +9,7 @@ startVersion: ">= 1.2.0"
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
-references: []
+references: ["CWE-89"]
 ---
 
 # Description

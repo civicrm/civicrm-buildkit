@@ -10,7 +10,7 @@ publicationDate: 2027-01-02
 securityRisk: Highly Critical
 securityAnalysis:
   drupal: "AC:Basic/A:None/CI:All/II:All/E:Proof/TD:All"
-references: ["CIVI-SA-2026-93"]
+references: ["CIVI-SA-2026-93", "CWE-98"]
 ---
 
 # Description

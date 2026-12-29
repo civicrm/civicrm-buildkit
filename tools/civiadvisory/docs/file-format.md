@@ -73,7 +73,7 @@ Each situation calls for a different mix of fields. The schema is identified by 
 | `*`              | `solutions`              | `Markdown`      | See [style guide](style-guide.md).
 | `*`              | `credits`                | `Markdown-List` | See [style guide](style-guide.md).
 | `*`              | `cve`                    | `Text`          | (Optional) CVE tracking number
-| `*`              | `references`             | `List[Text]`    | (Optional) List of alternate identifiers that correspond to this advisory
+| `*`              | `references`             | `List[Text]`    | (Optional) List related/external resources about this advisory. These are often CWE ID's or third-party auditor ID's.
 | `civi-*-publish` | `internalReferences`     | `List[Text]`    | List of internal Gitlab identifiers (MRs/Issues) that correspond to this advisory
 | `*`              | `startVersion`           | `VersionConstraint` | Versions which introduced the problem. <br/>Projects with one active branch will have one start-point (eg `>=1.23`). Projects with multiple active branches may have multiple start-points (`~6.10.4 || >=6.11.beta`). If unknown, leave blank.
 | `civi-*-publish` | `fixVersion`             | `VersionConstraint` | Versions which introduced the fix. <br/>Projects with one active branch will have one fix-point (eg `>=1.34`). Projects with multiple active branches may have multiple fix-points (`~6.11.11+esr || >= 6.12.3`).
