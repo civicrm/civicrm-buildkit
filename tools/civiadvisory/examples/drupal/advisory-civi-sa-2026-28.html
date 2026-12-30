@@ -1,0 +1,148 @@
+<div role="main" class="main-container  js-quickedit-main-content">
+                      <div class="container" role="heading">
+            <div class="region region-header">
+        <ol class="breadcrumb">
+          <li>
+                  <a href="/">Home</a>
+              </li>
+          <li>
+                  <a href="/advisory">Security Advisories</a>
+              </li>
+      </ol>
+
+    <h1 class="page-header">
+<span>CIVI-SA-2026-28: Escalation via Extension Download API</span>
+</h1>
+
+
+  </div>
+
+        </div>
+          
+    
+    <div class="container civi8-column-wrapper">
+            
+                  <section>
+
+                                      <div class="highlighted">  <div class="region region-highlighted">
+    <div data-drupal-messages-fallback="" class="hidden"></div>
+
+  </div>
+</div>
+                  
+                
+                          <a id="main-content"></a>
+            <div class="region region-content">
+      <article data-history-node-id="15232" class="contextual-region advisory is-promoted full clearfix">
+
+  
+    <div data-contextual-id="node:node=15232:changed=1781739443&amp;langcode=en" data-contextual-token="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx" data-drupal-ajax-container="" data-once="contextual-render" class="contextual"><button class="trigger focusable visually-hidden" type="button" aria-pressed="false">Open  configuration options</button><ul class="contextual-links links" hidden=""><li class="entitynodeedit-form"><a href="/node/15232/edit?destination=/node/15232">Edit</a></li><li class="quick-node-clonenodequick-clone"><a href="/clone/15232/quick_clone?destination=/node/15232">Clone</a></li><li class="entitynodedelete-form"><a href="/node/15232/delete?destination=/node/15232">Delete</a></li></ul></div>
+
+  
+  
+  
+  
+        <div class="content">
+      
+            <div class="field field--name-body field--type-text-with-summary field--label-hidden field--item"><p>The Extension Download API provides administrators with tools for installing and sideloading extensions.
+The API is available in PHP, HTTP, CLI, etc. To execute the API, both the POSIX process and the CiviCRM user must have
+certain permissions.</p>
+<p>The issue here is not a specific vulnerability in the API; on its own, it respects ordinary permissioning. However, <em><strong>if</strong></em>
+the system has another vulnerability (such as XSS), <em><strong>then</strong></em> the Extension Download API is an appealing target for escalation.</p>
+<p>The current update reduces the appeal of Extension Download API (as a path for escalation). Specifically, the update
+prevents HTTP-based callers from sideloading extensions. The change shouldn't affect most users, and it is a simple
+"defense-in-depth" step. However, it is technically a break in backward-compatibility.</p>
+<p><strong>Questions and Answers</strong></p>
+<p><em><strong>Q: Who might have trouble with this change?</strong></em></p>
+<p>This may affect system-builders who sideload extensions using "API Explorer" or "REST". There are several ways to accommodate this restriction, such as:</p>
+<ul>
+<li>Switch to different API entry-point (PHP or cv/drush/wp-cli); or...</li>
+<li>Sideload your extensions via SFTP/SSH, or...</li>
+<li>Publish your extensions in the main <code>civicrm.org</code> feed; or...</li>
+<li>Update <code>CIVICRM_EXTENSION_DOWNLOAD_TRUSTED_HOSTS</code> to include your own server.</li>
+</ul>
+<p><em><strong>Q: Should I disable the Extension Download API?</strong></em></p>
+<p>This is a trade-off. Disabling remote access to the API will further lock-in your codebase. This can be good, because it limits some escalations. However, it also prevents web-based administrators from applying security+compatibility updates for extensions.</p>
+<p>It essentially depends on <em>whether you use the web-based admin UI</em>:</p>
+<ul>
+<li>If you manage extensions via CLI/GIT, then it's fine to disable it.</li>
+<li>If you manage extensions via Web UI, then leave it enabled.</li>
+</ul>
+<p><em><strong>Q: How can I disable the Extension Download API?</strong></em></p>
+<p>The most effective way to disable downloads is to configure your web-server filesystem. Simply disable write-access to the extension-folder (for the HTTPD-user). This has always been an intended mode-of-operation since v4.x, and it will be equally effective regardless of your CiviCRM versions or settings-flags or vulnerabilities.</p>
+<p>Additionally, you can set some options in <code>civicrm.settings.php</code>:</p>
+<ul>
+<li>Disable the feed of available downloads (<code>$civicrm_setting['domain']['ext_repo_url'] = false;</code>).</li>
+<li>Disable the trusted sources (<code>define('CIVICRM_EXTENSION_DOWNLOAD_TRUSTED_HOSTS', [])</code>).</li>
+<li>Hardcode <code>$civicrm_setting['domain']['extensionsDir']</code> and <code>$civicrm_setting['domain']['extensionsURL']</code> to absolute path and absolute URL.</li>
+</ul>
+<p><strong>Q: Will this stop escalation of XSS?</strong></p>
+<p>Not really. It limits one obvious escalation, but a persistent attacker will find others. For more general defenses, look into efforts like <a href="https://lab.civicrm.org/dev/core/-/work_items/6587">dev/core#6587 - Stronger security confirmation for HTTP-based sysadmin</a>.</p></div>
+      
+  <div class="field field--name-field-sa-risk field--type-list-string field--label-above">
+    <div class="field--label">Security Risk</div>
+              <div class="field--item">Critical</div>
+          </div>
+
+  <div class="field field--name-field-sa-vulnerability field--type-list-string field--label-above">
+    <div class="field--label">Vulnerability</div>
+          <div class="field--items">
+              <div class="field--item">Other</div>
+              </div>
+      </div>
+
+  <div class="field field--name-field-sa-affected-versions field--type-text-long field--label-above">
+    <div class="field--label">Affected Versions</div>
+              <div class="field--item"><p>CiviCRM v6.15.2 and earlier</p></div>
+          </div>
+
+  <div class="field field--name-field-sa-fixed-versions field--type-text-long field--label-above">
+    <div class="field--label">Fixed Versions</div>
+              <div class="field--item"><p>CiviCRM v6.15.3, v6.10.7 (ESR), and later</p></div>
+          </div>
+
+  <div class="field field--name-field-sa-pub-date field--type-datetime field--label-above">
+    <div class="field--label">Publication Date</div>
+              <div class="field--item"><time datetime="2026-06-17T12:00:00Z">2026-06-17</time>
+</div>
+          </div>
+
+  <div class="field field--name-field-sa-solution field--type-text-long field--label-above">
+    <div class="field--label">Solutions</div>
+              <div class="field--item"><p>Any of the following:</p>
+<ul>
+<li>Upgrade to a newer version of CiviCRM</li>
+<li>Disable the "Extension Download API" (see "Questions and Answers")</li>
+</ul></div>
+          </div>
+
+  <div class="field field--name-field-sa-credits field--type-text-long field--label-above">
+    <div class="field--label">Credits</div>
+              <div class="field--item"><p>Lassi (lassitemp@proton.me), Luke Stewart (Fuzion), Benjamin W, Kevin Cristano (Tadepole Collective), Seamus Lee (JMA Consulting), Coleman Watts (CiviCRM), Tim Otten (CiviCRM)</p></div>
+          </div>
+
+  <div class="field field--name-field-internal-references field--type-text-long field--label-above">
+    <div class="field--label">Internal References</div>
+              <div class="field--item"><ul>
+<li><a href="https://lab.civicrm.org/security/core/-/work_items/167"><code>security/core#167</code></a></li>
+<li><a href="https://lab.civicrm.org/security/core/-/merge_requests/275"><code>security/core!275</code></a></li>
+</ul></div>
+          </div>
+<section class="civi8-comment-section">
+  
+  
+
+  
+</section>
+
+    </div>
+  
+</article>
+
+
+  </div>
+
+              </section>
+
+                </div>
+  </div>
