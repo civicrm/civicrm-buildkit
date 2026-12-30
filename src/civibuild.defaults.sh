@@ -102,6 +102,9 @@ FORCE_DOWNLOAD=
 ## Whether to destroy pre-existing DB's
 FORCE_INSTALL=
 
+## Whether to download full git history (--full). Only affects "universe" builds, which are shallow by default. [non-persistent]
+FULL_CLONE=
+
 ## Whether "civibuild destroy" should also delete the build's snapshots [non-persistent]
 DESTROY_SNAPSHOTS=
 

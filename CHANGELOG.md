@@ -7,6 +7,7 @@ this changelog.
 
 ### v26.12.0
 
+* `fetch-universe`: New repos are shallow clones (`--depth 1`) by default. For full history, use `fetch-universe --full` or `civibuild create universe --full`. Existing clones are unaffected (but `--full` will convert shallow clones).
 * `karma`: `karma` and related artifacts (_`jasmine`, `karma-junit-reporter`, etc_) moved into `tools/karma/`.
 * `npm`: No more JS dependencies remain in buildkit's top-level `package.json` or `node_modules/`. Systems using bknix/loco should close+reopen any nix shells.
 * __Nix__: Drop `php74`

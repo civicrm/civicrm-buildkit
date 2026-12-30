@@ -12,6 +12,6 @@ amp_install
 
 echo "[[ Download or update universe ]]"
 
-if ! fetch-universe "$WEB_ROOT" ; then
+if ! fetch-universe "$WEB_ROOT" ${FULL_CLONE:+--full} ; then
   echo "WARNING: There were errors in cloning or updating repos\n" 1>&2
 fi

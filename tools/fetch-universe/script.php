@@ -21,6 +21,36 @@ function run($cwd, $cmd) {
 }
 
 /**
+ * Clone a git repo. This is a shallow clone unless the "--full" option is set.
+ *
+ * @return int
+ *   Exit code from git
+ */
+function git_clone(string $cwd, array $ext, string $dir): int {
+  $depthExpr = empty($GLOBALS['fetchUniverseOptions']['full']) ? '--depth 1 ' : '';
+  $branchExpr = empty($ext['git_branch']) ? '' : ('-b ' . escapeshellarg($ext['git_branch']) . ' ');
+  return run($cwd, sprintf("git clone %s%s%s %s", $depthExpr, $branchExpr, escapeshellarg($ext['git_url']), escapeshellarg($dir)));
+}
+
+/**
+ * Update a git repo. If the "--full" option is set, then convert any shallow clone to a full clone.
+ *
+ * @return int
+ *   Exit code from git
+ */
+function git_update(array $ext, string $dir): int {
+  run($dir, sprintf("git remote set-url origin %s", escapeshellarg($ext['git_url'])));
+  if (!empty($GLOBALS['fetchUniverseOptions']['full']) && file_exists("$dir/.git/shallow")) {
+    // Shallow clones only track one branch.
+    $status = run($dir, "git remote set-branches origin '*' && git fetch --unshallow origin");
+    if ($status !== 0) {
+      return $status;
+    }
+  }
+  return run($dir, "git pull");
+}
+
+/**
  * Print an error note.
  */
 function errprintf() {
@@ -33,11 +63,15 @@ function errdump(...$args) {
 }
 
 function app_usage() {
-  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--ssh] [--feeds=lab,extdir,static] [--install] [--filter-path=<regex>] [--filter-url=<regex>]\n");
+  errprintf("usage: fetch-universe <base-dir> [--dry-run] [--ssh] [--full] [--feeds=lab,extdir,static] [--install] [--filter-path=<regex>] [--filter-url=<regex>]\n");
+  errprintf("\n");
+  errprintf("By default, new git repos are shallow clones (--depth 1). Use --full to get all history and\n");
+  errprintf("branches; this also converts any existing shallow clones. Existing full clones stay full.\n");
   errprintf("\n");
   errprintf("Examples:\n");
   errprintf("  fetch-universe \"\$PWD\"\n");
   errprintf("  fetch-universe \"\$PWD\" --ssh\n");
+  errprintf("  fetch-universe \"\$PWD\" --full\n");
   errprintf("  fetch-universe \"\$PWD\" --feeds=extdir\n");
   errprintf("  fetch-universe \"\$PWD\" --filter-path ';wp-plugin/wpcv;' --dry-run\n");
   errprintf("  fetch-universe \"\$PWD\" --filter-url ';github.com/bob/;'\n");
@@ -50,6 +84,7 @@ function parse_args(array $args, array $all_feeds): array {
   $options = [
     'dryRun' => FALSE,
     'ssh' => FALSE,
+    'full' => FALSE,
     'basedir' => NULL,
     'feeds' => array_keys($all_feeds),
     'deps' => FALSE,
@@ -67,6 +102,10 @@ function parse_args(array $args, array $all_feeds): array {
 
         case 'ssh':
           $options['ssh'] = TRUE;
+          break;
+
+        case 'full':
+          $options['full'] = TRUE;
           break;
 
         case 'install':
@@ -454,19 +493,17 @@ foreach ($repos as $key => $ext) {
     $oldType = file_exists("$dir/.svn") ? 'svn' : 'unknown';
     $taskList->add("Convert $key ($dir) from $oldType to git", function() use ($basedir, $dir, $ext, &$statuses, $key) {
       run($basedir, sprintf("rm -rf %s", escapeshellarg($dir)));
-      $statuses[$key] = run($basedir, sprintf("git clone %s %s %s", escapeshellarg($ext['git_url']), escapeshellarg($dir), $branchExpr));
+      $statuses[$key] = git_clone($basedir, $ext, $dir);
     });
   }
   elseif (!empty($ext['git_url']) && file_exists($dir)) {
-    $taskList->add("Update $key ($dir) via git", function() use ($basedir, $dir, $ext, &$statuses, $key) {
-      run($dir, sprintf("git remote set-url origin %s", escapeshellarg($ext['git_url'])));
-      $statuses[$key] = run($dir, "git pull");
+    $taskList->add("Update $key ($dir) via git", function() use ($dir, $ext, &$statuses, $key) {
+      $statuses[$key] = git_update($ext, $dir);
     });
   }
   elseif (!empty($ext['git_url'])) {
     $taskList->add("Download $key ($dir) via git", function() use ($basedir, $dir, $ext, &$statuses, $key) {
-      $branchExpr = empty($ext['git_branch']) ? '' : ('-b ' . escapeshellarg($ext['git_branch']));
-      $statuses[$key] = run($basedir, sprintf("git clone %s %s %s", escapeshellarg($ext['git_url']), escapeshellarg($dir), $branchExpr));
+      $statuses[$key] = git_clone($basedir, $ext, $dir);
     });
   }
   elseif (!empty($ext['svn_url']) && file_exists($dir)) {

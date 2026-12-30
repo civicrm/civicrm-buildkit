@@ -217,6 +217,7 @@ function civibuild_parse() {
 
       --full)
         SHOW_FULL_BUILD_CONF=1
+        FULL_CLONE=1
         ;;
 
       --html)

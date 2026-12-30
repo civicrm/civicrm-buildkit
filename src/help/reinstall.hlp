@@ -27,6 +27,7 @@
 [32m  --demo-pass[0m          Password for the CMS's demo user
 [32m  --demo-email[0m         Email of the CMS's demo user
 [32m  --no-sample-data[0m     Instead of loading the sample dataset, load a minimal dataset
+[32m  --full[0m               For "universe" builds, download full git history (instead of shallow clones)
 
 [32m  --force[0m             If necessary, destroy pre-existing files/directories/DBs
                       (For "reinstall", "--force" is implicit.)
