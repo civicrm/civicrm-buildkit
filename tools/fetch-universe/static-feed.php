@@ -129,7 +129,6 @@ return function() {
     'https://github.com/eileenmcnaughton/org.wikimedia.forgetme' => 'ext',
     'https://github.com/eileenmcnaughton/org.wikimedia.omnimail' => 'ext',
     'https://github.com/eileenmcnaughton/testdata' => 'ext',
-    'https://github.com/systopia/activity-entity' => 'ext',
     'https://github.com/systopia/aip' => 'ext',
     'https://github.com/systopia/Contact-Update-Queue' => 'ext',
     'https://github.com/systopia/de.systopia.amazonbounceapi' => 'ext',
