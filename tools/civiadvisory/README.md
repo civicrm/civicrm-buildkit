@@ -91,3 +91,4 @@ $ civiadvisory inspect .security/CIVI-SA-YYYY-XXX-XXX.md
 * [cli.md](docs/cli.md): Describe CLI interface in more detail
 * [file-format.md](docs/file-format.md): Describe file-format and fields
 * [code-style.md](docs/code-style.md): Guidelines for `civiadvisory` code
+* [style-guide.md](docs/style-guide.md): Guidelines for writing text in advisories
