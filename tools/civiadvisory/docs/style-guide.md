@@ -29,7 +29,7 @@ default, Gitlab copies the branch name and merge-request title into the merge co
 
 * Typical Formula: `[Subsystem] - [Vulnerability Type] [in Feature]`
 * Typical Examples:
-    * APIv3 - SQLI in RLIKE Operator
+    * APIv3 - SQLI in Search Filters
     * CiviContribute - Access Bypass in Edit Payment Form
     * CiviEvent - Session Overwrite via Confirmation Screen
     * CiviMember - Access Bypass in Delete Action

@@ -16,7 +16,7 @@ references: ["CWE-89"]
 
 # Description
 
-The `Widget` extension is vulnerable to SQL injection via an unvalidated query parameter on the public widget endpoint (`civicrm/widget/view`).
+The "Example Widget" extension is vulnerable to SQL injection (SQLI). This can be exploited by anonymous visitors.
 
 # Solutions
 
